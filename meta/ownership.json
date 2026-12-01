@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T07:54:30.723Z",
+  "updatedAt": "2026-12-01T11:52:51.741Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109431,6 +109431,36 @@
       "ownerGithubId": null,
       "ownerGithubLogin": null,
       "updatedAt": "2026-12-01T07:54:30.723Z"
+    },
+    "produce_events/202501501.json": {
+      "infoPath": "produce_events/202501501.json",
+      "storyId": "202501501",
+      "filePath": "data/story/緋田美琴/【SUNSHOWER】緋田美琴/01_hey!!_202501501.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-01T11:52:51.741Z"
+    },
+    "produce_events/202501502.json": {
+      "infoPath": "produce_events/202501502.json",
+      "storyId": "202501502",
+      "filePath": "data/story/緋田美琴/【SUNSHOWER】緋田美琴/02_wanna share？_202501502.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-01T11:52:51.741Z"
+    },
+    "produce_events/202501511.json": {
+      "infoPath": "produce_events/202501511.json",
+      "storyId": "202501511",
+      "filePath": "data/story/緋田美琴/【SUNSHOWER】緋田美琴/11_unspoken_202501511.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-01T11:52:51.741Z"
     }
   }
 }
