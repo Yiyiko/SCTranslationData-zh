@@ -6,6 +6,8 @@ import {
   isStrictlyAdditivePatch,
   lintStoryCsvContent,
   parseStoryCsvMeta,
+  type AllowlistConfig,
+  type AllowlistEntry,
   type CatalogStatusIndex,
   type OwnershipLedger,
 } from '../packages/lint-core/index.js';
@@ -26,10 +28,12 @@ export interface GatekeeperInput {
   files: PrFileInput[];
   ledger: OwnershipLedger;
   catalog: CatalogStatusIndex;
+  allowlist?: AllowlistConfig | null;
 }
 
 export interface GatekeeperDecision {
   verdict: 'auto_merge' | 'needs_admin_review' | 'reject';
+  shouldClosePr?: boolean;
   reasons: string[];
   warnings: string[];
   claimedStories: Array<{
@@ -41,6 +45,22 @@ export interface GatekeeperDecision {
   }>;
 }
 
+export function isAuthorOnAllowlist(
+  allowlist: AllowlistConfig | null | undefined,
+  authorId: number,
+  authorLogin: string,
+): boolean {
+  if (!allowlist) return true;
+  const loginLower = authorLogin.trim().toLowerCase();
+  const match = (entry: AllowlistEntry): boolean => {
+    if (!entry.enabled) return false;
+    if (entry.id !== null && entry.id === authorId) return true;
+    if (entry.id === null && entry.login.trim().toLowerCase() === loginLower) return true;
+    return false;
+  };
+  return allowlist.admins.some(match) || allowlist.translators.some(match);
+}
+
 const ALLOWED_STORY_PREFIX = 'data/story/';
 const ALLOWED_EXTRA_PATHS = new Set<string>(['data/title.csv', 'data/common.csv']);
 
@@ -49,6 +69,28 @@ export function evaluateSubmission(input: GatekeeperInput): GatekeeperDecision {
   const warnings: string[] = [];
   const claimedStories: GatekeeperDecision['claimedStories'] = [];
   let needsAdminReview = false;
+
+  // 0. Whitelist gate (enforced on cloud side even if someone bypasses desktop client!)
+  if (!input.isMaintainer && input.allowlist) {
+    const allowed = isAuthorOnAllowlist(input.allowlist, input.prAuthorId, input.prAuthorLogin);
+    if (!allowed) {
+      if (input.allowlist.mode === 'strict') {
+        return {
+          verdict: 'reject',
+          shouldClosePr: true,
+          reasons: [
+            `白名单权限拦截：账号 @${input.prAuthorLogin}（ID: ${input.prAuthorId}）尚未加入本仓库译者白名单。请先在仓库 Issues 提交「申请加入译者白名单」并等待管理员回复 /approve 开通后再上传。`,
+          ],
+          warnings,
+          claimedStories,
+        };
+      }
+      needsAdminReview = true;
+      warnings.push(
+        `账号 @${input.prAuthorLogin} 尚未在译者白名单中，本次投稿已转交仓库管理员人工复核`,
+      );
+    }
+  }
 
   const catalogByInfo = new Map(input.catalog.stories.map((s) => [s.infoPath, s]));
 
@@ -239,6 +281,10 @@ if (isDirectRun) {
   const catalog = JSON.parse(
     readTextUtf8(path.join(rootDir, 'meta', 'catalog-status.json')),
   ) as CatalogStatusIndex;
+  const allowlistPath = path.join(rootDir, 'meta', 'allowlist.json');
+  const allowlist = fs.existsSync(allowlistPath)
+    ? (JSON.parse(readTextUtf8(allowlistPath)) as AllowlistConfig)
+    : null;
 
   // Populate previousContent from current main branch if not already attached
   for (const f of payload.files) {
@@ -254,6 +300,7 @@ if (isDirectRun) {
     ...payload,
     ledger,
     catalog,
+    allowlist,
   });
 
   if (outputPath) {

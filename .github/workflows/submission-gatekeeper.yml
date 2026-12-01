@@ -133,8 +133,16 @@ jobs:
                 `## ❌ 投稿未通过自动门禁校验\n\n` +
                 decision.reasons.map((r) => `- ${r}`).join('\n') +
                 warnBlock +
-                `\n\n请使用 **SC Translation Studio** 修正文件命名与格式后重新提交。`;
+                `\n\n请使用 **SC Translation Studio** 核对白名单资格、文件命名与格式后再提交。`;
               await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+              if (decision.shouldClosePr) {
+                await github.rest.pulls.update({
+                  owner,
+                  repo,
+                  pull_number: pr.number,
+                  state: 'closed',
+                });
+              }
               core.setFailed('Submission rejected by Gatekeeper.');
               return;
             }

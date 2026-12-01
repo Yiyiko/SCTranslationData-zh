@@ -1,0 +1,172 @@
+name: Whitelist Issue Approve / Revoke Bot
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: scdata-whitelist-update
+  cancel-in-progress: false
+
+env:
+  LANG: C.UTF-8
+
+jobs:
+  handle-command:
+    if: ${{ !github.event.issue.pull_request && (startsWith(github.event.comment.body, '/approve') || startsWith(github.event.comment.body, '/revoke')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify commenter is repository admin
+        id: auth
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const commenter = context.payload.comment.user.login;
+            let isAdmin = commenter.toLowerCase() === owner.toLowerCase();
+            if (!isAdmin) {
+              try {
+                const perm = await github.rest.repos.getCollaboratorPermissionLevel({
+                  owner,
+                  repo,
+                  username: commenter,
+                });
+                isAdmin = ['admin', 'maintain'].includes(perm.data.permission);
+              } catch (_) {}
+            }
+            if (!isAdmin) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: context.payload.issue.number,
+                body: `⛔ 仅仓库管理员可执行 \`/approve\` 或 \`/revoke\` 指令。`,
+              });
+              core.setFailed(`Unauthorized commenter: ${commenter}`);
+              return;
+            }
+            const body = (context.payload.comment.body || '').trim();
+            const isApprove = body.startsWith('/approve');
+            const arg = body.replace(/^\/(?:approve|revoke)\s*/i, '').split('\n')[0].trim();
+            const issueUser = context.payload.issue.user;
+
+            // Try extracting translator nickname from structured Issue form body if admin didn't pass one
+            let parsedDisplayName = arg;
+            if (!parsedDisplayName) {
+              const issueBody = context.payload.issue.body || '';
+              const m = /常用译者署名昵称\s*\r?\n+\s*([^\r\n]+)/.exec(issueBody);
+              if (m && m[1] && m[1].trim() !== '_No response_') {
+                parsedDisplayName = m[1].trim();
+              }
+            }
+
+            core.setOutput('action', isApprove ? 'approve' : 'revoke');
+            core.setOutput('target_id', String(issueUser.id));
+            core.setOutput('target_login', issueUser.login);
+            core.setOutput('display_name', parsedDisplayName || issueUser.login);
+            core.setOutput('admin_login', commenter);
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Update meta/allowlist.json and rebuild manifest
+        env:
+          WL_ACTION: ${{ steps.auth.outputs.action }}
+          WL_TARGET_ID: ${{ steps.auth.outputs.target_id }}
+          WL_TARGET_LOGIN: ${{ steps.auth.outputs.target_login }}
+          WL_DISPLAY_NAME: ${{ steps.auth.outputs.display_name }}
+          WL_ADMIN_LOGIN: ${{ steps.auth.outputs.admin_login }}
+          WL_ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "meta/allowlist.json";
+            const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+            const targetId = Number(process.env.WL_TARGET_ID);
+            const targetLogin = process.env.WL_TARGET_LOGIN;
+            const displayName = process.env.WL_DISPLAY_NAME || targetLogin;
+            const adminLogin = process.env.WL_ADMIN_LOGIN;
+            const now = new Date().toISOString();
+
+            const idx = cfg.translators.findIndex(
+              (t) => (t.id !== null && t.id === targetId) || t.login.toLowerCase() === targetLogin.toLowerCase()
+            );
+
+            if (process.env.WL_ACTION === "approve") {
+              const entry = {
+                id: targetId,
+                login: targetLogin,
+                displayName,
+                note: `Approved via Issue #${process.env.WL_ISSUE_NUM}`,
+                enabled: true,
+                addedAt: now,
+                addedBy: adminLogin,
+              };
+              if (idx >= 0) cfg.translators[idx] = { ...cfg.translators[idx], ...entry };
+              else cfg.translators.push(entry);
+            } else {
+              if (idx >= 0) cfg.translators[idx].enabled = false;
+            }
+            cfg.updatedAt = now;
+            fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + "\n", "utf8");
+          '
+          pnpm run build:index
+          git config user.name "sczh-gatekeeper[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add meta/allowlist.json meta/manifest.json meta/catalog-status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(allowlist): ${{ steps.auth.outputs.action }} @${{ steps.auth.outputs.target_login }} via Issue #${{ github.event.issue.number }} [skip ci]"
+            git push origin main
+          fi
+          pnpm run build:pages
+
+      - name: Deploy refreshed allowlist to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist-pages
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "deploy: update allowlist via Issue #${{ github.event.issue.number }}"
+
+      - name: Reply confirmation & close Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const action = '${{ steps.auth.outputs.action }}';
+            const login = '${{ steps.auth.outputs.target_login }}';
+            const display = '${{ steps.auth.outputs.display_name }}';
+            const body =
+              action === 'approve'
+                ? `✅ 已将 **@${login}**（署名：\`${display}\`）加入译者白名单并同步至线上热更服务！\n\n请在 **SC Translation Studio** 中点击右上角「刷新热更索引」，即可立即解锁一键上传与 Contributors 留名。`
+                : `🚫 已暂停 **@${login}** 的译者白名单上传权限。`;
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: context.payload.issue.number,
+              body,
+            });
+            await github.rest.issues.update({
+              owner,
+              repo,
+              issue_number: context.payload.issue.number,
+              state: 'closed',
+            });

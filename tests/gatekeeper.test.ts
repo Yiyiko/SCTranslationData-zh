@@ -4,6 +4,7 @@ import {
   isPureAiTranslator,
   OFFICIAL_CHARACTERS,
   OFFICIAL_UNITS,
+  type AllowlistConfig,
   type CatalogStatusIndex,
   type OwnershipLedger,
 } from '../packages/lint-core/index.js';
@@ -242,5 +243,70 @@ describe('gatekeeper-check & lint-core', () => {
       ledger,
     });
     expect(overwriteRes.verdict).toBe('needs_admin_review');
+  });
+
+  it('enforces strict and review allowlist modes on non-maintainer submissions', () => {
+    const { suggested, catalog, ledger } = makeFixtures();
+    const allowlist: AllowlistConfig = {
+      version: 1,
+      mode: 'strict',
+      updatedAt: '2026-12-01T00:00:00Z',
+      admins: [
+        { id: 361829602, login: 'Yiyiko', enabled: true, addedAt: '2026-12-01T00:00:00Z' },
+      ],
+      translators: [
+        { id: 1001, login: 'translatorA', enabled: true, addedAt: '2026-12-01T00:00:00Z' },
+        { id: 1002, login: 'disabledUser', enabled: false, addedAt: '2026-12-01T00:00:00Z' },
+      ],
+    };
+
+    // Unlisted user rejected & PR marked for auto-close in strict mode
+    const strangerStrict = evaluateSubmission({
+      prAuthorId: 9999,
+      prAuthorLogin: 'stranger',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'added', content: sampleCsv('produce_events/200109901.json', '路人') }],
+      catalog,
+      ledger,
+      allowlist,
+    });
+    expect(strangerStrict.verdict).toBe('reject');
+    expect(strangerStrict.shouldClosePr).toBe(true);
+
+    // Disabled user also blocked
+    const disabledRes = evaluateSubmission({
+      prAuthorId: 1002,
+      prAuthorLogin: 'disabledUser',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'added', content: sampleCsv('produce_events/200109901.json', '禁用者') }],
+      catalog,
+      ledger,
+      allowlist,
+    });
+    expect(disabledRes.verdict).toBe('reject');
+
+    // Allowlisted user auto-merges cleanly
+    const allowedRes = evaluateSubmission({
+      prAuthorId: 1001,
+      prAuthorLogin: 'translatorA',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'added', content: sampleCsv('produce_events/200109901.json', '译者A') }],
+      catalog,
+      ledger,
+      allowlist,
+    });
+    expect(allowedRes.verdict).toBe('auto_merge');
+
+    // Review mode routes unlisted users to admin review instead of closing
+    const reviewRes = evaluateSubmission({
+      prAuthorId: 9999,
+      prAuthorLogin: 'stranger',
+      isMaintainer: false,
+      files: [{ filename: suggested, status: 'added', content: sampleCsv('produce_events/200109901.json', '新人') }],
+      catalog,
+      ledger,
+      allowlist: { ...allowlist, mode: 'review' },
+    });
+    expect(reviewRes.verdict).toBe('needs_admin_review');
   });
 });

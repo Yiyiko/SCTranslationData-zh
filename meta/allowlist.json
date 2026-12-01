@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "mode": "strict",
+  "updatedAt": "2026-12-01T13:53:00.000Z",
+  "admins": [
+    {
+      "id": 361829602,
+      "login": "Yiyiko",
+      "displayName": "Yiyiko",
+      "note": "Repository Owner",
+      "enabled": true,
+      "addedAt": "2026-12-01T13:53:00.000Z",
+      "addedBy": "system"
+    }
+  ],
+  "translators": []
+}

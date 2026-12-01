@@ -332,6 +332,8 @@ export function buildIndex(rootDir = ROOT): {
 
   const catalogStat = fs.statSync(catalogOutPath);
   const ownershipStat = fs.existsSync(ownershipPath) ? fs.statSync(ownershipPath) : null;
+  const allowlistPath = path.join(metaDir, 'allowlist.json');
+  const allowlistStat = fs.existsSync(allowlistPath) ? fs.statSync(allowlistPath) : null;
   const assetsManifestPath = path.join(metaDir, 'assets-manifest.json');
   const assetsStat = fs.existsSync(assetsManifestPath) ? fs.statSync(assetsManifestPath) : null;
 
@@ -352,6 +354,15 @@ export function buildIndex(rootDir = ROOT): {
         sha256: ownershipStat ? sha256File(ownershipPath).slice(0, 16) : '',
         bytes: ownershipStat?.size ?? 0,
       },
+      ...(allowlistStat
+        ? {
+            allowlist: {
+              path: 'meta/allowlist.json',
+              sha256: sha256File(allowlistPath).slice(0, 16),
+              bytes: allowlistStat.size,
+            },
+          }
+        : {}),
       ...(assetsStat
         ? {
             assetsManifest: {

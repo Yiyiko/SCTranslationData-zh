@@ -1,0 +1,32 @@
+name: 申请加入译者白名单
+description: 申请开通 SCTranslationData-zh 与 SC Translation Studio 译文上传权限
+title: "[白名单申请] "
+labels: ["whitelist-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你为《偶像大师 闪耀色彩》中文汉化贡献力量！
+        提交本申请后，仓库管理员只需在下方回复 `/approve` 即可自动为你的 GitHub 账号开通上传权限（无需手动配置，工作台刷新热更后立即生效）。
+  - type: input
+    id: translator_name
+    attributes:
+      label: 常用译者署名昵称
+      description: 将写入你上传的剧情 CSV 末尾「译者」行
+      placeholder: 例如：巡礼 / 魚見 / 你的汉化常用 ID
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: 群昵称 / 联系方式（选填）
+      placeholder: 方便管理员快速核对身份
+    validations:
+      required: false
+  - type: textarea
+    id: note
+    attributes:
+      label: 计划认领的组合 / 角色或补充说明（选填）
+      placeholder: 例如：主要负责 noctchill / 樋口円香 卡片补翻
+    validations:
+      required: false
