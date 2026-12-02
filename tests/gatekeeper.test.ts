@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildCanonicalStoryRelPath,
+  extractCategoryAndId,
   isPureAiTranslator,
+  isStoryPath,
   OFFICIAL_CHARACTERS,
   OFFICIAL_UNITS,
   type AllowlistConfig,
@@ -308,5 +310,22 @@ describe('gatekeeper-check & lint-core', () => {
       allowlist: { ...allowlist, mode: 'review' },
     });
     expect(reviewRes.verdict).toBe('needs_admin_review');
+  });
+
+  it('recognizes support_skills paths and generates filesystem-safe canonical CSV paths', () => {
+    const info = 'support_skills/001/promise_recover.json';
+    expect(isStoryPath(info)).toBe(true);
+    const { cat, storyId } = extractCategoryAndId(info);
+    expect(cat).toBe('support_skills');
+    expect(storyId).toBe('001/promise_recover');
+    const relPath = buildCanonicalStoryRelPath({
+      cat,
+      storyId,
+      charNameJp: '櫻木真乃',
+      cardOrEventName: '支援技能',
+      episodeTitle: '约定恢复',
+      part: '01',
+    });
+    expect(relPath).toBe('data/story/櫻木真乃/支援技能/01_约定恢复_001_promise_recover.csv');
   });
 });

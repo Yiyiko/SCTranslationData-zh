@@ -13,6 +13,7 @@
     "build:index": "tsx scripts/build-index.ts",
     "build:pages": "tsx scripts/build-pages.ts",
     "sync:sc-viewer": "tsx scripts/sync-sc-viewer.ts",
+    "import:json-zip": "tsx scripts/import-json-zip.ts",
     "gatekeeper": "tsx scripts/gatekeeper-check.ts"
   },
   "dependencies": {

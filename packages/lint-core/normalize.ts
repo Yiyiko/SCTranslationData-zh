@@ -15,6 +15,7 @@ export const STORY_PATH_PREFIXES = [
   'produce_communication_televisions/',
   'business_unit_communication/',
   'poker_produce_events/',
+  'support_skills/',
 ] as const;
 
 export type StoryCategoryPrefix = (typeof STORY_PATH_PREFIXES)[number];
@@ -162,15 +163,19 @@ export interface CanonicalPathInput {
  */
 export function buildCanonicalStoryRelPath(input: CanonicalPathInput): string {
   const { cat, storyId } = input;
-  const partStr = (input.part || storyId.slice(-2) || '01').padStart(2, '0');
-  const rawTitle = (input.episodeTitle || storyId).trim();
+  const safeStoryId = storyId.replace(/[\\/]+/g, '_');
+  const escapedId = safeStoryId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const partStr = (input.part || safeStoryId.slice(-2) || '01').padStart(2, '0');
+  const rawTitle = (input.episodeTitle || safeStoryId).trim();
   // Avoid repeating storyId if title already equals storyId
   const titleSeg =
-    rawTitle === storyId ? '' : sanitizePathSegment(rawTitle, 44).replace(new RegExp(`_?${storyId}$`), '');
-  const fileName = titleSeg ? `${partStr}_${titleSeg}_${storyId}.csv` : `${partStr}_${storyId}.csv`;
+    rawTitle === storyId || rawTitle === safeStoryId
+      ? ''
+      : sanitizePathSegment(rawTitle, 44).replace(new RegExp(`_?${escapedId}$`), '');
+  const fileName = titleSeg ? `${partStr}_${titleSeg}_${safeStoryId}.csv` : `${partStr}_${safeStoryId}.csv`;
 
   if (cat === 'game_event_communications') {
-    const evDir = sanitizePathSegment(input.cardOrEventName || `event_${storyId.slice(0, -2)}`, 72);
+    const evDir = sanitizePathSegment(input.cardOrEventName || `event_${safeStoryId.slice(0, -2)}`, 72);
     return `data/story/283活动剧情/${evDir}/${fileName}`;
   }
 
@@ -179,6 +184,11 @@ export function buildCanonicalStoryRelPath(input: CanonicalPathInput): string {
   }
 
   const charDir = input.charNameJp ? sanitizePathSegment(input.charNameJp, 32) : null;
+
+  if (cat === 'support_skills') {
+    const rootChar = charDir || '其他角色';
+    return `data/story/${rootChar}/支援技能/${fileName}`;
+  }
 
   if (cat === 'mypage_communications') {
     return charDir ? `data/story/主页剧情/${charDir}/${fileName}` : `data/story/主页剧情/${fileName}`;

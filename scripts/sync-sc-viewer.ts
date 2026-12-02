@@ -262,7 +262,8 @@ async function main(): Promise<void> {
             !existing.cardOrEventName ||
             existing.cardOrEventName === existing.typeLabel ||
             existing.cardOrEventName === '—' ||
-            /^(?:角色剧情|活动剧情|特别剧情|培育剧情|主页剧情|其他剧情)$/.test(existing.cardOrEventName);
+            /^(?:角色剧情|活动剧情|特别剧情|培育剧情|主页剧情|其他剧情)$/.test(existing.cardOrEventName) ||
+            /^【待命名新卡\s|\b新剧情\s*\(|^待命名/.test(existing.cardOrEventName);
 
           const authoritativeGroup = key === 'produceIdolEvents' || key === 'supportIdolEvents' || key === 'gameEvents';
           if (rawName && (authoritativeGroup || isGenericName)) {
