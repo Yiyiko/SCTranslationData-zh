@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T11:52:51.741Z",
+  "updatedAt": "2026-12-02T10:39:57.984Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -79625,52 +79625,52 @@
     "produce_events/200302201.json": {
       "infoPath": "produce_events/200302201.json",
       "storyId": "200302201",
-      "filePath": "ai/story/produce_events/200302201.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【激励エーリアル】八宮めぐる/01_【激励エーリアル】八宮めぐる_200302201.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:39:57.984Z"
     },
     "produce_events/200302202.json": {
       "infoPath": "produce_events/200302202.json",
       "storyId": "200302202",
-      "filePath": "ai/story/produce_events/200302202.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【激励エーリアル】八宮めぐる/02_【激励エーリアル】八宮めぐる_200302202.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:39:57.984Z"
     },
     "produce_events/200302203.json": {
       "infoPath": "produce_events/200302203.json",
       "storyId": "200302203",
-      "filePath": "ai/story/produce_events/200302203.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【激励エーリアル】八宮めぐる/03_【激励エーリアル】八宮めぐる_200302203.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:39:57.984Z"
     },
     "produce_events/200302204.json": {
       "infoPath": "produce_events/200302204.json",
       "storyId": "200302204",
-      "filePath": "ai/story/produce_events/200302204.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【激励エーリアル】八宮めぐる/04_【激励エーリアル】八宮めぐる_200302204.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:39:57.984Z"
     },
     "produce_events/200302211.json": {
       "infoPath": "produce_events/200302211.json",
       "storyId": "200302211",
-      "filePath": "ai/story/produce_events/200302211.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【激励エーリアル】八宮めぐる/11_【激励エーリアル】八宮めぐる_200302211.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:39:57.984Z"
     },
     "produce_events/200402001.json": {
       "infoPath": "produce_events/200402001.json",
