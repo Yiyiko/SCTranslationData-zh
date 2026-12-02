@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T10:39:57.984Z",
+  "updatedAt": "2026-12-02T10:50:12.118Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -85385,12 +85385,12 @@
     "produce_events/300302801.json": {
       "infoPath": "produce_events/300302801.json",
       "storyId": "300302801",
-      "filePath": "ai/story/produce_events/300302801.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【ふたりのりビークル】八宮めぐる/01_──ということですので、よろしければ_300302801.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-02T10:50:12.118Z"
     },
     "produce_events/300302901.json": {
       "infoPath": "produce_events/300302901.json",
