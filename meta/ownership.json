@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:47.390Z",
+  "updatedAt": "2026-12-05T11:42:56.812Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -91205,22 +91205,22 @@
     "produce_events/302801301.json": {
       "infoPath": "produce_events/302801301.json",
       "storyId": "302801301",
-      "filePath": "ai/story/produce_events/302801301.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【探偵は二面相】郁田はるき/01_んん？ 怪しい……_302801301.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:56.812Z"
     },
     "produce_events/302801302.json": {
       "infoPath": "produce_events/302801302.json",
       "storyId": "302801302",
-      "filePath": "ai/story/produce_events/302801302.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【探偵は二面相】郁田はるき/02_はるき、翼くん、移動しよう！ ショーワールドのほうで猫の目撃情報が増えてきた！_302801302.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:56.812Z"
     },
     "produce_events/309100601.json": {
       "infoPath": "produce_events/309100601.json",
