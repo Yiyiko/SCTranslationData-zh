@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:41:57.192Z",
+  "updatedAt": "2026-12-05T11:42:06.376Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109501,6 +109501,16 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-05T11:41:57.192Z"
+    },
+    "produce_events/301102501.json": {
+      "infoPath": "produce_events/301102501.json",
+      "storyId": "301102501",
+      "filePath": "data/story/西城樹里/【いくつの年を重ねても】西城樹里/01_明日へ向かう鍵_301102501.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:06.376Z"
     }
   }
 }
