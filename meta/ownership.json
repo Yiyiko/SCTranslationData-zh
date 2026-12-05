@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T10:50:12.118Z",
+  "updatedAt": "2026-12-05T11:41:57.192Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109461,6 +109461,46 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-01T11:52:51.741Z"
+    },
+    "produce_events/302801401.json": {
+      "infoPath": "produce_events/302801401.json",
+      "storyId": "302801401",
+      "filePath": "data/story/郁田はるき/【ふたりタイムスリップ！】郁田はるき/01_これってタイムスリップ！？_302801401.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:41:57.192Z"
+    },
+    "produce_events/302801402.json": {
+      "infoPath": "produce_events/302801402.json",
+      "storyId": "302801402",
+      "filePath": "data/story/郁田はるき/【ふたりタイムスリップ！】郁田はるき/02_80年代アイドル道_302801402.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:41:57.192Z"
+    },
+    "produce_events/302801403.json": {
+      "infoPath": "produce_events/302801403.json",
+      "storyId": "302801403",
+      "filePath": "data/story/郁田はるき/【ふたりタイムスリップ！】郁田はるき/03_テレビマンの情熱_302801403.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:41:57.192Z"
+    },
+    "produce_events/302801404.json": {
+      "infoPath": "produce_events/302801404.json",
+      "storyId": "302801404",
+      "filePath": "data/story/郁田はるき/【ふたりタイムスリップ！】郁田はるき/04_未来で会いましょう_302801404.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:41:57.192Z"
     }
   }
 }
