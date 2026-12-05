@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:06.376Z",
+  "updatedAt": "2026-12-05T11:42:16.773Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -79485,62 +79485,62 @@
     "produce_events/200202301.json": {
       "infoPath": "produce_events/200202301.json",
       "storyId": "200202301",
-      "filePath": "ai/story/produce_events/200202301.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/01_私がMCアシスタント……ですか？_200202301.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200202302.json": {
       "infoPath": "produce_events/200202302.json",
       "storyId": "200202302",
-      "filePath": "ai/story/produce_events/200202302.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/02_このたびは風野へ指名での依頼をくださいまして 本当にありがとうございます_200202302.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200202303.json": {
       "infoPath": "produce_events/200202303.json",
       "storyId": "200202303",
-      "filePath": "ai/story/produce_events/200202303.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/03_（……？ いい匂いがするぞ。キッチンか？）_200202303.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200202304.json": {
       "infoPath": "produce_events/200202304.json",
       "storyId": "200202304",
-      "filePath": "ai/story/produce_events/200202304.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/04_今日から収録ですね。１日２回、２日間にわたりますが よろしくお願いします_200202304.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200202311.json": {
       "infoPath": "produce_events/200202311.json",
       "storyId": "200202311",
-      "filePath": "ai/story/produce_events/200202311.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/11_撮影、思ったより時間が押さなくてよかったよ 灯織、本当にお疲れ様_200202311.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200202312.json": {
       "infoPath": "produce_events/200202312.json",
       "storyId": "200202312",
-      "filePath": "ai/story/produce_events/200202312.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【胸の奥に灯る】風野灯織/12_あれ、灯織…… どうしてここに？_200202312.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:16.773Z"
     },
     "produce_events/200302001.json": {
       "infoPath": "produce_events/200302001.json",
