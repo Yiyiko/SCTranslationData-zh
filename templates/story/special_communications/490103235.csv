@@ -1,0 +1,12 @@
+id,name,text,trans
+select,,犯行時刻を絞り込む,
+select,,凶器について調べる,
+select,,動機について調べる,
+select,,屋敷の中を見廻る,
+select,,犯行時刻を絞り込む,
+select,,凶器について調べる,
+select,,動機について調べる,
+select,,屋敷の中を見廻る,
+select,,もう一度現場を\n確認する,
+info,special_communications/490103235.json,,
+译者,,,

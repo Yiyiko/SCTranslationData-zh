@@ -1,0 +1,5 @@
+id,name,text,trans
+select,,他の演劇部員にも\n話を聞けるかな？,
+select,,俺のほうでも\n調べてみるよ,
+info,special_communications/490101103.json,,
+译者,,,
