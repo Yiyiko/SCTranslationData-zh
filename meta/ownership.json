@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:26.149Z",
+  "updatedAt": "2026-12-05T11:42:38.190Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -85415,12 +85415,12 @@
     "produce_events/300303001.json": {
       "infoPath": "produce_events/300303001.json",
       "storyId": "300303001",
-      "filePath": "ai/story/produce_events/300303001.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/八宮めぐる/【支え合えばどこまでも】八宮めぐる/01_シューズのコーナー…… あ、新作増えてる！_300303001.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-05T11:42:38.190Z"
     },
     "produce_events/300303002.json": {
       "infoPath": "produce_events/300303002.json",
