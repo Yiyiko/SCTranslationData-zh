@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:38.190Z",
+  "updatedAt": "2026-12-05T11:42:47.390Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -85425,12 +85425,12 @@
     "produce_events/300303002.json": {
       "infoPath": "produce_events/300303002.json",
       "storyId": "300303002",
-      "filePath": "ai/story/produce_events/300303002.csv",
-      "source": "ai",
-      "translator": "AI(deepseek-v4.1-flash)",
-      "ownerGithubId": null,
-      "ownerGithubLogin": null,
-      "updatedAt": "2026-12-01T07:54:30.723Z"
+      "filePath": "data/story/風野灯織/【支え合えばどこまでも】八宮めぐる/02_いいお天気……_300303002.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-05T11:42:47.390Z"
     },
     "produce_events/300400501.json": {
       "infoPath": "produce_events/300400501.json",
