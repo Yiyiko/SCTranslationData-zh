@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:16.773Z",
+  "updatedAt": "2026-12-05T11:42:26.149Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109511,6 +109511,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-05T11:42:06.376Z"
+    },
+    "produce_events/301602901.json": {
+      "infoPath": "produce_events/301602901.json",
+      "storyId": "301602901",
+      "filePath": "data/story/桑山千雪/【『わたしのすきなもの』】桑山千雪/01_ひとつじゃないと、だめ？_301602901.csv",
+      "source": "human",
+      "translator": "TaTa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:26.149Z"
+    },
+    "produce_events/301602902.json": {
+      "infoPath": "produce_events/301602902.json",
+      "storyId": "301602902",
+      "filePath": "data/story/桑山千雪/【『わたしのすきなもの』】桑山千雪/02_きらきらのことば_301602902.csv",
+      "source": "human",
+      "translator": "TaTa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-05T11:42:26.149Z"
     }
   }
 }
