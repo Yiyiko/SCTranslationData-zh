@@ -1,0 +1,37 @@
+name: Submission Trigger
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record PR number for trusted Gatekeeper
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const pr = context.payload.pull_request;
+            fs.mkdirSync('.trigger', { recursive: true });
+            fs.writeFileSync(
+              '.trigger/pr.json',
+              JSON.stringify({
+                prNumber: pr.number,
+                headSha: pr.head.sha,
+                authorLogin: pr.user.login,
+              }),
+              'utf8',
+            );
+
+      - name: Upload PR trigger metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-trigger-meta
+          path: .trigger/pr.json
+          retention-days: 1
