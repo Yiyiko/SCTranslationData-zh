@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T04:29:42.894Z",
+  "generatedAt": "2026-12-06T04:28:15.922Z",
   "stories": [
     {
       "infoPath": "business_unit_communication/99010001.json",
@@ -160456,15 +160456,18 @@
       "charNameZh": "黛冬优子",
       "subCategory": "s_card",
       "typeLabel": "角色剧情",
-      "chapterKey": "produce_events:fuyuko:ch_3018025",
-      "cardOrEventName": "【待命名新卡 3018025】黛冬優子",
+      "chapterKey": "pe:fuyuko:【原点回帰行】黛冬優子",
+      "cardOrEventName": "【原点回帰行】黛冬優子",
       "title": "…………",
       "titleZh": "",
       "part": "01",
-      "releaseDate": null,
+      "releaseDate": "2026-12-04",
       "timelineOrder": 910000,
       "totalLines": 50,
-      "suggestedPath": "data/story/黛冬優子/【待命名新卡 3018025】黛冬優子/01_…………_301802501.csv"
+      "suggestedPath": "data/story/黛冬優子/【原点回帰行】黛冬優子/01_…………_301802501.csv",
+      "cardCode": "2040180220",
+      "thumbPath": "images/content/support_idols/icon/2040180220.png",
+      "cardArtPath": "images/content/support_idols/card/2040180220.jpg"
     },
     {
       "infoPath": "produce_events/301900201.json",
