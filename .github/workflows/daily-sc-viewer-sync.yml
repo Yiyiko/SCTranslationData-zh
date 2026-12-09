@@ -1,9 +1,10 @@
-name: Daily Sync New Cards from sc-viewer.top (11:30 CST)
+name: Daily Sync New Cards from sc-viewer.top (11:30 & 21:30 CST)
 
 on:
   schedule:
-    # Daily at 03:30 UTC = 11:30 Beijing Time (UTC+8)
+    # Daily at 03:30 UTC (11:30 CST) & 13:30 UTC (21:30 CST)
     - cron: '30 3 * * *'
+    - cron: '30 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -53,7 +54,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add meta/story-base-catalog.json meta/catalog-status.json meta/manifest.json templates/story/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): daily 11:30 sc-viewer.top card & template sync [skip ci]"
+            git commit -m "chore(sync): daily sc-viewer.top card & template sync [skip ci]"
             git push origin main
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -72,4 +73,4 @@ jobs:
           publish_dir: ./dist-pages
           publish_branch: gh-pages
           force_orphan: true
-          commit_message: "deploy: daily 11:30 sc-viewer.top card sync"
+          commit_message: "deploy: daily sc-viewer.top card sync"
