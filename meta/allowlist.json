@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "strict",
-  "updatedAt": "2026-12-02T04:42:26.188Z",
+  "updatedAt": "2026-12-09T13:56:59.497Z",
   "admins": [
     {
       "id": 361829602,
@@ -30,6 +30,15 @@
       "note": "Approved via Issue #3",
       "enabled": true,
       "addedAt": "2026-12-02T04:42:26.188Z",
+      "addedBy": "Yiyiko"
+    },
+    {
+      "id": 201127782,
+      "login": "montmiku",
+      "displayName": "フォーラ",
+      "note": "Approved via Issue #17",
+      "enabled": true,
+      "addedAt": "2026-12-09T13:56:59.497Z",
       "addedBy": "Yiyiko"
     }
   ]
