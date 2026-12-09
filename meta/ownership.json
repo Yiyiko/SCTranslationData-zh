@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T11:42:56.812Z",
+  "updatedAt": "2026-12-09T14:28:38.450Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109531,6 +109531,16 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-05T11:42:26.149Z"
+    },
+    "produce_events/301802501.json": {
+      "infoPath": "produce_events/301802501.json",
+      "storyId": "301802501",
+      "filePath": "data/story/黛冬優子/【原点回帰行】黛冬優子/01_…………_301802501.csv",
+      "source": "human",
+      "translator": "フォーラ",
+      "ownerGithubId": 201127782,
+      "ownerGithubLogin": "montmiku",
+      "updatedAt": "2026-12-09T14:28:38.450Z"
     }
   }
 }
