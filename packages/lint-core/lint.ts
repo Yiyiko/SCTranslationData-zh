@@ -36,6 +36,9 @@ const UNTRANSLATED_NAME_PAIRS: ReadonlyArray<[jp: string, zh: string]> = [
   ['郁田はるき', '郁田春希'],
 ];
 
+export const DIALOGUE_LINE_MAX_LEN = 20;
+export const SELECT_LINE_MAX_LEN = 12;
+
 export function lintStoryCsvContent(
   csvText: string,
   fileLabel: string,
@@ -200,7 +203,7 @@ export function lintStoryCsvContent(
       }
     }
 
-    const maxLen = id === 'select' ? 11 : 17;
+    const maxLen = id === 'select' ? SELECT_LINE_MAX_LEN : DIALOGUE_LINE_MAX_LEN;
     for (const l of trans.split('\n')) {
       let width = 0;
       for (const ch of l) {

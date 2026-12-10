@@ -4,6 +4,7 @@ import {
   extractCategoryAndId,
   isPureAiTranslator,
   isStoryPath,
+  lintStoryCsvContent,
   OFFICIAL_CHARACTERS,
   OFFICIAL_UNITS,
   type AllowlistConfig,
@@ -327,5 +328,23 @@ describe('gatekeeper-check & lint-core', () => {
       part: '01',
     });
     expect(relPath).toBe('data/story/櫻木真乃/支援技能/01_约定恢复_001_promise_recover.csv');
+  });
+
+  it('uses relaxed 20-char dialogue and 12-char select line-width warning thresholds', () => {
+    const line20 = '一二三四五六七八九十一二三四五六七八九十';
+    const line21 = `${line20}一`;
+    const sel12 = '一二三四五六七八九十一二';
+    const sel13 = `${sel12}三`;
+
+    const okCsv =
+      `id,name,text,trans\n1000000000001,真乃,おはよう,${line20}\nselect,,はい,${sel12}\ninfo,produce_events/200109901.json,,\n译者,测试译者,,\n`;
+    const okIssues = lintStoryCsvContent(okCsv, 'ok.csv');
+    expect(okIssues.some((i) => i.rule === 'text-line-length' || i.rule === 'select-line-length')).toBe(false);
+
+    const warnCsv =
+      `id,name,text,trans\n1000000000001,真乃,おはよう,${line21}\nselect,,はい,${sel13}\ninfo,produce_events/200109901.json,,\n译者,测试译者,,\n`;
+    const warnIssues = lintStoryCsvContent(warnCsv, 'warn.csv');
+    expect(warnIssues.some((i) => i.rule === 'text-line-length' && i.severity === 'warning')).toBe(true);
+    expect(warnIssues.some((i) => i.rule === 'select-line-length' && i.severity === 'warning')).toBe(true);
   });
 });

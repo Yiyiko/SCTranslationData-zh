@@ -17,7 +17,10 @@ function main(): void {
     copyTree(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
   }
 
-  // Also publish current AI story CSVs so translators can optionally export AI drafts for polishing
+  // Also publish human stories & AI story CSVs so Studio can preview uploaded translations & export AI drafts via fast mirrors
+  if (fs.existsSync(path.join(ROOT, 'data', 'story'))) {
+    copyTree(path.join(ROOT, 'data', 'story'), path.join(DIST, 'data', 'story'));
+  }
   copyTree(path.join(ROOT, 'ai', 'story'), path.join(DIST, 'ai', 'story'));
 
   const manifest = JSON.parse(readTextUtf8(path.join(ROOT, 'meta', 'manifest.json'))) as RepoManifest;
