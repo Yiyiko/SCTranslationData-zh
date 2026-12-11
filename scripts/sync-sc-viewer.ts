@@ -34,6 +34,65 @@ const UNIT_ID_BY_SCV: Record<string, string> = {
   '8': 'cometik',
 };
 
+const AXE8_UNIT_META: Record<
+  string,
+  { unitId: string; unitLabel: string; releaseDate: string | null; expectedParts: number }
+> = {
+  '0': { unitId: 'other', unitLabel: 'プロローグ', releaseDate: '2026-08-28', expectedParts: 5 },
+  '1': { unitId: 'illumination_stars', unitLabel: 'illumination STARS', releaseDate: '2026-09-07', expectedParts: 7 },
+  '2': { unitId: 'lantica', unitLabel: "L'Antica", releaseDate: '2026-11-27', expectedParts: 7 },
+  '3': { unitId: 'houkago_climax_girls', unitLabel: '放課後クライマックスガールズ', releaseDate: '2026-09-29', expectedParts: 7 },
+  '4': { unitId: 'alstroemeria', unitLabel: 'ALSTROEMERIA', releaseDate: '2026-08-28', expectedParts: 7 },
+  '5': { unitId: 'straylight', unitLabel: 'Straylight', releaseDate: null, expectedParts: 7 },
+  '6': { unitId: 'noctchill', unitLabel: 'noctchill', releaseDate: '2026-10-30', expectedParts: 7 },
+  '7': { unitId: 'shhis', unitLabel: 'SHHis', releaseDate: null, expectedParts: 7 },
+  '8': { unitId: 'cometik', unitLabel: 'CoMETIK', releaseDate: null, expectedParts: 7 },
+};
+
+/**
+ * Known scenario events published after service.sc-viewer.top/name stopped updating gameEvents (4001086).
+ * New events discovered via direct cache probing (4001101+) will also be auto-imported automatically.
+ */
+const KNOWN_EVENT_OVERRIDES: Record<
+  string,
+  { name: string; releaseDate: string; unitId: string }
+> = {
+  '4001100': {
+    name: '寒空ぽかぽか散歩旅',
+    releaseDate: '2026-12-08',
+    unitId: 'other',
+  },
+};
+
+function todayJstDate(): string {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function firstTextSnippet(entries: RawStoryJsonItem[], fallback: string): string {
+  for (const e of entries) {
+    const raw = (e.text ?? e.select ?? '').replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+    if (raw) return raw.length > 42 ? raw.slice(0, 42) : raw;
+  }
+  return fallback;
+}
+
+async function tryFetchRawStoryJson(infoPath: string): Promise<RawStoryJsonItem[] | null> {
+  try {
+    const resp = await fetch(`${SC_VIEWER_CACHE_BASE}/json/${infoPath}`, {
+      headers: { 'User-Agent': 'SCTranslationData-zh-Sync/1.2' },
+    });
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as unknown;
+    return Array.isArray(data) && data.length > 0 ? (data as RawStoryJsonItem[]) : null;
+  } catch {
+    return null;
+  }
+}
+
 interface ScvComm {
   name?: string;
   title?: string;
@@ -394,6 +453,202 @@ async function main(): Promise<void> {
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Direct Cache Discovery & Normalization for:
+  // 1) A.X.E.8. (AXE8) unit stories: produce_events/3000[0-8]00101..07.json
+  // 2) New scenario / cross-unit events: game_event_communications/4001xxx01..12.json
+  // (service.sc-viewer.top/name lags behind convert/cache/json/ for these!)
+  // ---------------------------------------------------------------------------
+  let axe8Normalized = 0;
+  const jstToday = todayJstDate();
+
+  // 1A. Probe unreleased or incomplete AXE8 units (e.g. Straylight=5, SHHis=7, CoMETIK=8)
+  for (const [digit, meta] of Object.entries(AXE8_UNIT_META)) {
+    const existingCount = Array.from(byInfo.keys()).filter((k) =>
+      k.startsWith(`produce_events/3000${digit}001`),
+    ).length;
+    if (existingCount >= meta.expectedParts) continue;
+
+    // Quick-check part 01 first to avoid unnecessary probes for unreleased units
+    const ep01Path = `produce_events/3000${digit}00101.json`;
+    const ep01Entries = byInfo.has(ep01Path) ? null : await tryFetchRawStoryJson(ep01Path);
+    if (!byInfo.has(ep01Path) && !ep01Entries) continue;
+
+    for (let partNum = 1; partNum <= 9; partNum++) {
+      const partStr = String(partNum).padStart(2, '0');
+      const storyId = `3000${digit}001${partStr}`;
+      const infoPath = `produce_events/${storyId}.json`;
+      if (byInfo.has(infoPath)) continue;
+
+      const entries = partNum === 1 && ep01Entries ? ep01Entries : await tryFetchRawStoryJson(infoPath);
+      if (!entries) {
+        if (partNum > meta.expectedParts) break;
+        continue;
+      }
+
+      const tplPath = path.join(ROOT, 'templates', 'story', 'produce_events', `${storyId}.csv`);
+      if (!fs.existsSync(tplPath)) {
+        writeTextUtf8(tplPath, exportRawJsonToBlankCsv(entries, infoPath, ''));
+        templatesDownloaded += 1;
+      }
+
+      const cardOrEventName = `A.X.E.8.編 (AXE8) · ${meta.unitLabel}`;
+      const epTitle = firstTextSnippet(entries, `第${partNum}話`);
+      const rec: StoryBaseRecord = {
+        infoPath,
+        storyId,
+        cat: 'produce_events',
+        unitId: meta.unitId,
+        charId: null,
+        charNameJp: null,
+        charNameZh: null,
+        subCategory: 'produce_arc',
+        typeLabel: '培育剧情',
+        chapterKey: `axe8:${meta.unitId}`,
+        cardOrEventName,
+        title: epTitle,
+        titleZh: '',
+        part: partStr,
+        releaseDate: meta.releaseDate ?? jstToday,
+        timelineOrder: 905000 + Number(digit) * 20 + partNum,
+        totalLines: entries.filter((e) => e.text || e.select).length,
+        suggestedPath: buildCanonicalStoryRelPath({
+          cat: 'produce_events',
+          storyId,
+          charNameJp: meta.unitLabel,
+          cardOrEventName: 'A.X.E.8.編 (AXE8)',
+          episodeTitle: epTitle,
+          part: partStr,
+        }),
+      };
+      byInfo.set(infoPath, rec);
+      newStoriesAdded += 1;
+    }
+  }
+
+  // 1B. Normalize ALL existing AXE8 stories into clean unified unit chapters under produce_arc
+  for (const rec of byInfo.values()) {
+    const axeMatch = /^3000([0-8])001(\d{2})$/.exec(rec.storyId);
+    if (rec.cat !== 'produce_events' || !axeMatch) continue;
+    const digit = axeMatch[1];
+    const partStr = axeMatch[2];
+    const meta = AXE8_UNIT_META[digit];
+    if (!meta) continue;
+
+    const cardOrEventName = `A.X.E.8.編 (AXE8) · ${meta.unitLabel}`;
+    rec.unitId = meta.unitId;
+    rec.charId = null;
+    rec.charNameJp = null;
+    rec.charNameZh = null;
+    rec.subCategory = 'produce_arc';
+    rec.typeLabel = '培育剧情';
+    rec.chapterKey = `axe8:${meta.unitId}`;
+    rec.cardOrEventName = cardOrEventName;
+    rec.part = partStr;
+    if (meta.releaseDate) {
+      rec.releaseDate = meta.releaseDate;
+    } else if (!rec.releaseDate) {
+      rec.releaseDate = jstToday;
+    }
+    rec.suggestedPath = buildCanonicalStoryRelPath({
+      cat: 'produce_events',
+      storyId: rec.storyId,
+      charNameJp: meta.unitLabel,
+      cardOrEventName: 'A.X.E.8.編 (AXE8)',
+      episodeTitle: rec.title,
+      part: partStr,
+    });
+    axe8Normalized += 1;
+  }
+
+  // 2. Auto-discover latest scenario / cross-unit events (4001xxx01..12) directly from cache
+  let max4001Prefix = 4001099;
+  for (const rec of byInfo.values()) {
+    if (rec.cat === 'game_event_communications' && /^4001\d{5}$/.test(rec.storyId)) {
+      const p = Number(rec.storyId.slice(0, 7));
+      if (p > max4001Prefix) max4001Prefix = p;
+    }
+  }
+
+  for (let prefixNum = max4001Prefix + 1; prefixNum <= max4001Prefix + 3; prefixNum++) {
+    const prefix = String(prefixNum);
+    const ep01Path = `game_event_communications/${prefix}01.json`;
+    const ep01Entries = await tryFetchRawStoryJson(ep01Path);
+    if (!ep01Entries) continue;
+
+    const known = KNOWN_EVENT_OVERRIDES[prefix];
+    const eventName = known?.name ?? `新活动剧情 (${prefix})`;
+    const eventDate = known?.releaseDate ?? jstToday;
+    const eventUnit = known?.unitId ?? 'other';
+
+    for (let epNum = 1; epNum <= 12; epNum++) {
+      const partStr = String(epNum).padStart(2, '0');
+      const storyId = `${prefix}${partStr}`;
+      const infoPath = `game_event_communications/${storyId}.json`;
+      if (byInfo.has(infoPath)) continue;
+
+      const entries = epNum === 1 ? ep01Entries : await tryFetchRawStoryJson(infoPath);
+      if (!entries) break;
+
+      const tplPath = path.join(ROOT, 'templates', 'story', 'game_event_communications', `${storyId}.csv`);
+      if (!fs.existsSync(tplPath)) {
+        writeTextUtf8(tplPath, exportRawJsonToBlankCsv(entries, infoPath, ''));
+        templatesDownloaded += 1;
+      }
+
+      const epTitle = firstTextSnippet(entries, `第${epNum}話`);
+      const rec: StoryBaseRecord = {
+        infoPath,
+        storyId,
+        cat: 'game_event_communications',
+        unitId: eventUnit,
+        charId: null,
+        charNameJp: null,
+        charNameZh: null,
+        subCategory: 'event',
+        typeLabel: '活动剧情',
+        chapterKey: `event:${eventName}`,
+        cardOrEventName: eventName,
+        title: epTitle,
+        titleZh: '',
+        part: partStr,
+        releaseDate: eventDate,
+        timelineOrder: 906000 + (prefixNum - 4001000) * 20 + epNum,
+        totalLines: entries.filter((e) => e.text || e.select).length,
+        suggestedPath: buildCanonicalStoryRelPath({
+          cat: 'game_event_communications',
+          storyId,
+          cardOrEventName: eventName,
+          episodeTitle: epTitle,
+          part: partStr,
+        }),
+      };
+      byInfo.set(infoPath, rec);
+      newStoriesAdded += 1;
+    }
+  }
+
+  // Ensure known event overrides stay cleanly applied if already present
+  for (const [prefix, meta] of Object.entries(KNOWN_EVENT_OVERRIDES)) {
+    for (const rec of byInfo.values()) {
+      if (rec.cat === 'game_event_communications' && rec.storyId.startsWith(prefix)) {
+        rec.cardOrEventName = meta.name;
+        rec.chapterKey = `event:${meta.name}`;
+        rec.releaseDate = meta.releaseDate;
+        rec.unitId = meta.unitId;
+        rec.subCategory = 'event';
+        rec.typeLabel = '活动剧情';
+        rec.suggestedPath = buildCanonicalStoryRelPath({
+          cat: 'game_event_communications',
+          storyId: rec.storyId,
+          cardOrEventName: meta.name,
+          episodeTitle: rec.title,
+          part: rec.part,
+        });
+      }
+    }
+  }
+
   // Anti-collapse safeguard: ensure remaining generic buckets never merge unrelated cards/events together
   for (const rec of byInfo.values()) {
     if (
@@ -427,7 +682,7 @@ async function main(): Promise<void> {
 
   console.info(
     `[sync:sc-viewer] Completed in ${((Date.now() - t0) / 1000).toFixed(1)}s: ` +
-      `total=${updatedStories.length}, placeholders=${placeholders.length}, newStories=${newStoriesAdded}, cardCodesAttached=${cardCodesAttached}, ` +
+      `total=${updatedStories.length}, placeholders=${placeholders.length}, newStories=${newStoriesAdded}, axe8Normalized=${axe8Normalized}, cardCodesAttached=${cardCodesAttached}, ` +
       `datesFilled=${datesFilled}, datesCorrected=${datesCorrected}, templatesDownloaded=${templatesDownloaded}`,
   );
 }
