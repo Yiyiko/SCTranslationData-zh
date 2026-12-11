@@ -4,13 +4,13 @@
   "generatedAt": "2026-12-11T07:03:26.168Z",
   "commit": "369034f0",
   "stats": {
-    "totalStories": 11063,
+    "totalStories": 11124,
     "humanFull": 4883,
     "humanPartial": 724,
     "aiOnly": 5347,
-    "untranslated": 109,
-    "withTemplate": 11063,
-    "totalChapters": 3308
+    "untranslated": 170,
+    "withTemplate": 11124,
+    "totalChapters": 3338
   },
   "files": {
     "catalogStatus": {

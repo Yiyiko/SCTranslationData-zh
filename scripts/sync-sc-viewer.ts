@@ -4,10 +4,12 @@ import {
   buildCanonicalStoryRelPath,
   exportRawJsonToBlankCsv,
   extractCategoryAndId,
+  findCharacterByAnyName,
   findCharacterByGameCode,
   isStoryPath,
   normalizeArcOrCardFolder,
   normalizeStoryPath,
+  type CharacterDef,
   type PlaceholderChapterRecord,
   type RawStoryJsonItem,
   type StoryBaseRecord,
@@ -63,6 +65,36 @@ const KNOWN_EVENT_OVERRIDES: Record<
     unitId: 'other',
   },
 };
+
+const KNOWN_SEASONAL_SPECIAL_OVERRIDES: Record<
+  string,
+  { name: string; releaseDate: string; maxIndex: number }
+> = {
+  '4902900': {
+    name: '2026クリスマス スペシャルコミュ (2026圣诞剧情)',
+    releaseDate: '2026-12-11',
+    maxIndex: 70,
+  },
+};
+
+function inferCharFromRawEntries(entries: RawStoryJsonItem[]): CharacterDef | null {
+  for (const raw of entries) {
+    const item = raw as Record<string, unknown>;
+    if (typeof item.charLabel === 'string') {
+      const byLabel = findCharacterByAnyName(item.charLabel);
+      if (byLabel) return byLabel;
+    }
+    if (typeof item.charId === 'string' && /^\d{2,3}$/.test(item.charId)) {
+      const byCode = findCharacterByGameCode(item.charId);
+      if (byCode) return byCode;
+    }
+    if (typeof raw.speaker === 'string') {
+      const bySpeaker = findCharacterByAnyName(raw.speaker);
+      if (bySpeaker) return bySpeaker;
+    }
+  }
+  return null;
+}
 
 function todayJstDate(): string {
   const d = new Date(Date.now() + 9 * 3600 * 1000);
@@ -646,6 +678,150 @@ async function main(): Promise<void> {
           part: rec.part,
         });
       }
+    }
+  }
+
+  // 3. Auto-discover seasonal special_communications series (e.g., 4902900 = 2026 Christmas, plus future 4903100+)
+  let max490Major = 49030;
+  for (const rec of byInfo.values()) {
+    if (
+      (rec.cat === 'special_communications' || rec.cat === 'game_event_communications') &&
+      /^490\d{6}$/.test(rec.storyId)
+    ) {
+      const major = Number(rec.storyId.slice(0, 5));
+      if (major > max490Major && major < 49099) max490Major = major;
+    }
+  }
+
+  const seasonalPrefixesToCheck = new Set<string>(Object.keys(KNOWN_SEASONAL_SPECIAL_OVERRIDES));
+  for (let m = max490Major + 1; m <= max490Major + 2; m++) {
+    seasonalPrefixesToCheck.add(`${m}00`);
+  }
+
+  for (const prefix of seasonalPrefixesToCheck) {
+    const known = KNOWN_SEASONAL_SPECIAL_OVERRIDES[prefix];
+    // Quick check if opening or ep 01/02 exists before scanning full range
+    const existingForPrefix = Array.from(byInfo.keys()).filter(
+      (k) =>
+        k.startsWith(`special_communications/${prefix}`) ||
+        k.startsWith(`game_event_communications/${prefix}`),
+    ).length;
+    if (!known && existingForPrefix > 0) continue;
+    if (known && existingForPrefix >= 61) continue;
+
+    const probePrologue = await tryFetchRawStoryJson(`game_event_communications/${prefix}01.json`);
+    const probeEp01 = await tryFetchRawStoryJson(`special_communications/${prefix}01.json`);
+    const probeEp02 = await tryFetchRawStoryJson(`special_communications/${prefix}02.json`);
+    if (!probePrologue && !probeEp01 && !probeEp02) continue;
+
+    const seriesName = known?.name ?? `季节特别剧情 (${prefix})`;
+    const seriesDate = known?.releaseDate ?? jstToday;
+    const maxIdx = known?.maxIndex ?? 65;
+
+    // Optional opening in game_event_communications/${prefix}00..01
+    for (const opPart of ['00', '01']) {
+      const storyId = `${prefix}${opPart}`;
+      const infoPath = `game_event_communications/${storyId}.json`;
+      if (byInfo.has(infoPath)) continue;
+      const entries = opPart === '01' ? probePrologue : await tryFetchRawStoryJson(infoPath);
+      if (!entries) continue;
+
+      const tplPath = path.join(ROOT, 'templates', 'story', 'game_event_communications', `${storyId}.csv`);
+      if (!fs.existsSync(tplPath)) {
+        writeTextUtf8(tplPath, exportRawJsonToBlankCsv(entries, infoPath, ''));
+        templatesDownloaded += 1;
+      }
+
+      const epTitle = `序章 · ${firstTextSnippet(entries, 'プロローグ')}`;
+      byInfo.set(infoPath, {
+        infoPath,
+        storyId,
+        cat: 'game_event_communications',
+        unitId: 'other',
+        charId: null,
+        charNameJp: null,
+        charNameZh: null,
+        subCategory: 'special',
+        typeLabel: '特别剧情',
+        chapterKey: `sp:${prefix}:other`,
+        cardOrEventName: seriesName,
+        title: epTitle,
+        titleZh: '',
+        part: opPart,
+        releaseDate: seriesDate,
+        timelineOrder: 907000,
+        totalLines: entries.filter((e) => e.text || e.select).length,
+        suggestedPath: buildCanonicalStoryRelPath({
+          cat: 'special_communications',
+          storyId,
+          cardOrEventName: seriesName,
+          episodeTitle: epTitle,
+          part: opPart,
+        }),
+      });
+      newStoriesAdded += 1;
+    }
+
+    // Special episodes in special_communications/${prefix}01..maxIdx
+    let consecutiveMisses = 0;
+    for (let idx = 1; idx <= maxIdx; idx++) {
+      const partStr = String(idx).padStart(2, '0');
+      const storyId = `${prefix}${partStr}`;
+      const infoPath = `special_communications/${storyId}.json`;
+      if (byInfo.has(infoPath)) {
+        consecutiveMisses = 0;
+        continue;
+      }
+
+      const entries =
+        idx === 1
+          ? probeEp01
+          : idx === 2
+            ? probeEp02
+            : await tryFetchRawStoryJson(infoPath);
+      if (!entries) {
+        consecutiveMisses += 1;
+        if (idx > 2 && consecutiveMisses >= 4) break;
+        continue;
+      }
+      consecutiveMisses = 0;
+
+      const tplPath = path.join(ROOT, 'templates', 'story', 'special_communications', `${storyId}.csv`);
+      if (!fs.existsSync(tplPath)) {
+        writeTextUtf8(tplPath, exportRawJsonToBlankCsv(entries, infoPath, ''));
+        templatesDownloaded += 1;
+      }
+
+      const charDef = inferCharFromRawEntries(entries);
+      const epTitle = firstTextSnippet(entries, `第${idx}話`);
+      byInfo.set(infoPath, {
+        infoPath,
+        storyId,
+        cat: 'special_communications',
+        unitId: charDef?.unitId ?? 'other',
+        charId: charDef?.id ?? null,
+        charNameJp: charDef?.nameJp ?? null,
+        charNameZh: charDef?.nameZh ?? null,
+        subCategory: 'special',
+        typeLabel: '特别剧情',
+        chapterKey: `sp:${prefix}:${charDef?.id ?? 'other'}`,
+        cardOrEventName: seriesName,
+        title: epTitle,
+        titleZh: '',
+        part: partStr,
+        releaseDate: seriesDate,
+        timelineOrder: 907000 + idx,
+        totalLines: entries.filter((e) => e.text || e.select).length,
+        suggestedPath: buildCanonicalStoryRelPath({
+          cat: 'special_communications',
+          storyId,
+          charNameJp: charDef?.nameJp ?? null,
+          cardOrEventName: seriesName,
+          episodeTitle: epTitle,
+          part: partStr,
+        }),
+      });
+      newStoriesAdded += 1;
     }
   }
 
