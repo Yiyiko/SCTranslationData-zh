@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "source": "https://shinycolors.idolmaster.jp/",
+  "count": 37,
+  "files": {
+    "idol_01_mano.webp": {
+      "path": "assets/portraits/idol_01_mano.webp",
+      "sha256": "0efdee9580923722",
+      "bytes": 23738
+    },
+    "idol_02_hiori.webp": {
+      "path": "assets/portraits/idol_02_hiori.webp",
+      "sha256": "f78b075246775470",
+      "bytes": 25760
+    },
+    "idol_03_meguru.webp": {
+      "path": "assets/portraits/idol_03_meguru.webp",
+      "sha256": "6165e8b40b337532",
+      "bytes": 26228
+    },
+    "idol_04_kogane.webp": {
+      "path": "assets/portraits/idol_04_kogane.webp",
+      "sha256": "fee414146435bdcc",
+      "bytes": 24616
+    },
+    "idol_05_mamimi.webp": {
+      "path": "assets/portraits/idol_05_mamimi.webp",
+      "sha256": "0b00918050bd27d1",
+      "bytes": 22168
+    },
+    "idol_06_sakuya.webp": {
+      "path": "assets/portraits/idol_06_sakuya.webp",
+      "sha256": "6608ea9be63b1748",
+      "bytes": 22078
+    },
+    "idol_07_yuika.webp": {
+      "path": "assets/portraits/idol_07_yuika.webp",
+      "sha256": "a28af59f04a29a45",
+      "bytes": 22124
+    },
+    "idol_08_kiriko.webp": {
+      "path": "assets/portraits/idol_08_kiriko.webp",
+      "sha256": "3024eb5654e18490",
+      "bytes": 23638
+    },
+    "idol_09_kaho.webp": {
+      "path": "assets/portraits/idol_09_kaho.webp",
+      "sha256": "2d2be99923d88a22",
+      "bytes": 24146
+    },
+    "idol_10_chiyoko.webp": {
+      "path": "assets/portraits/idol_10_chiyoko.webp",
+      "sha256": "b904b060347d2137",
+      "bytes": 21862
+    },
+    "idol_11_juri.webp": {
+      "path": "assets/portraits/idol_11_juri.webp",
+      "sha256": "d6ba927e791cb9ff",
+      "bytes": 22876
+    },
+    "idol_12_rinze.webp": {
+      "path": "assets/portraits/idol_12_rinze.webp",
+      "sha256": "930e4694d62d5389",
+      "bytes": 16352
+    },
+    "idol_13_natsuha.webp": {
+      "path": "assets/portraits/idol_13_natsuha.webp",
+      "sha256": "7d96ae338ab80b1f",
+      "bytes": 25806
+    },
+    "idol_14_amana.webp": {
+      "path": "assets/portraits/idol_14_amana.webp",
+      "sha256": "fde9cc84b582341d",
+      "bytes": 23068
+    },
+    "idol_15_tenka.webp": {
+      "path": "assets/portraits/idol_15_tenka.webp",
+      "sha256": "bb13ac5ee0bb3283",
+      "bytes": 22598
+    },
+    "idol_16_chiyuki.webp": {
+      "path": "assets/portraits/idol_16_chiyuki.webp",
+      "sha256": "43cb54e299b0f5ea",
+      "bytes": 21996
+    },
+    "idol_17_asahi.webp": {
+      "path": "assets/portraits/idol_17_asahi.webp",
+      "sha256": "692d9d9f79f76e9a",
+      "bytes": 21202
+    },
+    "idol_18_fuyuko.webp": {
+      "path": "assets/portraits/idol_18_fuyuko.webp",
+      "sha256": "a540c4a2cd04b8d4",
+      "bytes": 23648
+    },
+    "idol_19_mei.webp": {
+      "path": "assets/portraits/idol_19_mei.webp",
+      "sha256": "52a77c51b83c7525",
+      "bytes": 19940
+    },
+    "idol_20_toru.webp": {
+      "path": "assets/portraits/idol_20_toru.webp",
+      "sha256": "90aefd12e356bae8",
+      "bytes": 15738
+    },
+    "idol_21_madoka.webp": {
+      "path": "assets/portraits/idol_21_madoka.webp",
+      "sha256": "a49c09f634daa4c4",
+      "bytes": 16318
+    },
+    "idol_22_koito.webp": {
+      "path": "assets/portraits/idol_22_koito.webp",
+      "sha256": "65ad5c90db081dd6",
+      "bytes": 18588
+    },
+    "idol_23_hinana.webp": {
+      "path": "assets/portraits/idol_23_hinana.webp",
+      "sha256": "f22a306ab44238c0",
+      "bytes": 22686
+    },
+    "idol_24_nichika.webp": {
+      "path": "assets/portraits/idol_24_nichika.webp",
+      "sha256": "dbe0a8d3141a18b1",
+      "bytes": 22482
+    },
+    "idol_25_mikoto.webp": {
+      "path": "assets/portraits/idol_25_mikoto.webp",
+      "sha256": "4b0f4f6dc46ca0aa",
+      "bytes": 27474
+    },
+    "idol_26_luca.webp": {
+      "path": "assets/portraits/idol_26_luca.webp",
+      "sha256": "95a467de7d41bfbb",
+      "bytes": 15714
+    },
+    "idol_27_hana.webp": {
+      "path": "assets/portraits/idol_27_hana.webp",
+      "sha256": "64288eb6631d09b4",
+      "bytes": 16816
+    },
+    "idol_28_haruki.webp": {
+      "path": "assets/portraits/idol_28_haruki.webp",
+      "sha256": "a0819c6feceeb20b",
+      "bytes": 17388
+    },
+    "unit_283.webp": {
+      "path": "assets/portraits/unit_283.webp",
+      "sha256": "309434de68a735c6",
+      "bytes": 27176
+    },
+    "unit_alstroemeria.webp": {
+      "path": "assets/portraits/unit_alstroemeria.webp",
+      "sha256": "b266cff98b758f30",
+      "bytes": 11888
+    },
+    "unit_cometik.webp": {
+      "path": "assets/portraits/unit_cometik.webp",
+      "sha256": "894298f92170262e",
+      "bytes": 19932
+    },
+    "unit_houkago_climax_girls.webp": {
+      "path": "assets/portraits/unit_houkago_climax_girls.webp",
+      "sha256": "38fecfd647980bd8",
+      "bytes": 23314
+    },
+    "unit_illumination_stars.webp": {
+      "path": "assets/portraits/unit_illumination_stars.webp",
+      "sha256": "7c2ed637817e1dcb",
+      "bytes": 19034
+    },
+    "unit_lantica.webp": {
+      "path": "assets/portraits/unit_lantica.webp",
+      "sha256": "402dc7a51da1f911",
+      "bytes": 21104
+    },
+    "unit_noctchill.webp": {
+      "path": "assets/portraits/unit_noctchill.webp",
+      "sha256": "8d1989b69ba3d3ec",
+      "bytes": 11748
+    },
+    "unit_shhis.webp": {
+      "path": "assets/portraits/unit_shhis.webp",
+      "sha256": "ec9e1b680a1d860d",
+      "bytes": 17670
+    },
+    "unit_straylight.webp": {
+      "path": "assets/portraits/unit_straylight.webp",
+      "sha256": "24bcf4ac75f506c8",
+      "bytes": 9298
+    }
+  }
+}
