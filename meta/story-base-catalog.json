@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T04:03:58.256Z",
+  "generatedAt": "2026-12-20T07:06:20.260Z",
   "stories": [
     {
       "infoPath": "business_unit_communication/99010001.json",
@@ -162314,18 +162314,18 @@
       "charNameZh": "和泉爱依",
       "subCategory": "s_card",
       "typeLabel": "角色剧情",
-      "chapterKey": "pe:mei:【待命名新卡 和泉爱依】S卡 #024",
-      "cardOrEventName": "【待命名新卡 和泉爱依】S卡 #024",
+      "chapterKey": "pe:mei:【Still blue】和泉愛依",
+      "cardOrEventName": "【Still blue】和泉愛依",
       "title": "第1話",
       "titleZh": "",
       "part": "01",
-      "releaseDate": "2026-12-20",
+      "releaseDate": "2026-12-19",
       "timelineOrder": 900000,
       "totalLines": 47,
-      "suggestedPath": "data/story/和泉愛依/【待命名新卡 和泉爱依】和泉愛依/01_第1話_301902401.csv",
-      "cardCode": null,
-      "thumbPath": null,
-      "cardArtPath": null,
+      "suggestedPath": "data/story/和泉愛依/【Still blue】和泉愛依/01_第1話_301902401.csv",
+      "cardCode": "2040190220",
+      "thumbPath": "images/content/support_idols/icon/2040190220.png",
+      "cardArtPath": "images/content/support_idols/card/2040190220.jpg",
       "fesArtPath": null
     },
     {
