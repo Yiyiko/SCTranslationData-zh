@@ -438,4 +438,73 @@ describe('asset-gateway HTTP handler', () => {
     );
     expect(badId.status).toBe(400);
   });
+
+  it('collapses thumbless placeholder entries into real cards sharing jsonPath', () => {
+    const placeholder = {
+      name: '【待命名新卡 和泉爱依】S卡 #024',
+      characterId: '019',
+      openAt: 1790000000,
+      communications: [
+        { name: '第1話', title: 'Episode 01', jsonPath: 'produce_events/301902401.json' },
+      ],
+    };
+    const realCard = {
+      name: '【Still blue】和泉愛依',
+      thumb: 'images/content/support_idols/icon/2040190220.png',
+      characterId: '19',
+      openAt: 1797000000,
+      communications: [
+        { name: '第1話', title: '心配だし', jsonPath: 'produce_events/301902401.json' },
+      ],
+    };
+    const unmatched = {
+      name: '【待命名新卡 八宫巡】S卡 #031',
+      characterId: '003',
+      communications: [
+        { name: '第1話', title: 'Episode 01', jsonPath: 'produce_events/300303101.json' },
+      ],
+    };
+    const wrongCharReal = {
+      name: '【Other】Wrong',
+      thumb: 'images/content/support_idols/icon/2040210999.png',
+      characterId: '21',
+      communications: [
+        { name: '第1話', title: '别的角色', jsonPath: 'produce_events/300303101.json' },
+      ],
+    };
+
+    // upsertOverrideEntry: placeholder first, real second
+    let store = createEmptyOverrideStore();
+    store = upsertOverrideEntry(store, 'supportIdolEvents', placeholder);
+    store = upsertOverrideEntry(store, 'supportIdolEvents', realCard);
+    expect(store.supportIdolEvents).toHaveLength(1);
+    expect(store.supportIdolEvents[0].name).toBe('【Still blue】和泉愛依');
+    expect(store.supportIdolEvents[0].thumb).toBe(realCard.thumb);
+    expect(store.supportIdolEvents[0].openAt).toBe(1797000000);
+    expect(store.supportIdolEvents[0].communications?.[0].title).toBe('心配だし');
+
+    // upsertOverrideEntry: real first, placeholder second (never clobbers real fields)
+    let storeRev = createEmptyOverrideStore();
+    storeRev = upsertOverrideEntry(storeRev, 'supportIdolEvents', realCard);
+    storeRev = upsertOverrideEntry(storeRev, 'supportIdolEvents', placeholder);
+    expect(storeRev.supportIdolEvents).toHaveLength(1);
+    expect(storeRev.supportIdolEvents[0].name).toBe('【Still blue】和泉愛依');
+    expect(storeRev.supportIdolEvents[0].openAt).toBe(1797000000);
+    expect(storeRev.supportIdolEvents[0].communications?.[0].title).toBe('心配だし');
+
+    // mergeCatalogResponses: keeps unmatched placeholder and blocks cross-character collapse
+    const merged = mergeCatalogResponses(
+      { supportIdolEvents: [placeholder, unmatched] },
+      { ...createEmptyOverrideStore(), supportIdolEvents: [realCard, wrongCharReal] },
+    );
+    const mergedList = merged.supportIdolEvents ?? [];
+    expect(mergedList).toHaveLength(3);
+    expect(mergedList.map((e) => e.name)).toEqual([
+      '【待命名新卡 八宫巡】S卡 #031',
+      '【Still blue】和泉愛依',
+      '【Other】Wrong',
+    ]);
+    const ai = mergedList.find((e) => e.thumb === realCard.thumb);
+    expect(ai?.communications?.[0].title).toBe('心配だし');
+  });
 });
