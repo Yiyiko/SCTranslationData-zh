@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T04:16:45.860Z",
+  "generatedAt": "2026-12-23T04:50:48.998Z",
   "stories": [
     {
       "infoPath": "business_unit_communication/99010001.json",
@@ -149974,18 +149974,18 @@
       "charNameZh": "园田智代子",
       "subCategory": "s_card",
       "typeLabel": "角色剧情",
-      "chapterKey": "pe:chiyoko:【待命名新卡 园田智代子】S卡 #028",
-      "cardOrEventName": "【待命名新卡 园田智代子】S卡 #028",
+      "chapterKey": "pe:chiyoko:【Still blue】園田智代子",
+      "cardOrEventName": "【Still blue】園田智代子",
       "title": "第1話",
       "titleZh": "",
       "part": "01",
       "releaseDate": "2026-12-20",
       "timelineOrder": 900000,
       "totalLines": 42,
-      "suggestedPath": "data/story/園田智代子/【待命名新卡 园田智代子】園田智代子/01_第1話_301002801.csv",
-      "cardCode": null,
-      "thumbPath": null,
-      "cardArtPath": null,
+      "suggestedPath": "data/story/園田智代子/【Still blue】園田智代子/01_第1話_301002801.csv",
+      "cardCode": "2040100200",
+      "thumbPath": "images/content/support_idols/icon/2040100200.png",
+      "cardArtPath": "images/content/support_idols/card/2040100200.jpg",
       "fesArtPath": null
     },
     {
