@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T06:57:53.947Z",
+  "updatedAt": "2026-12-24T11:36:22.408Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109911,6 +109911,16 @@
       "ownerGithubId": 105036311,
       "ownerGithubLogin": "minakaze-0722",
       "updatedAt": "2026-12-24T06:57:53.947Z"
+    },
+    "produce_events/301402901.json": {
+      "infoPath": "produce_events/301402901.json",
+      "storyId": "301402901",
+      "filePath": "data/story/大崎甘奈/【待命名新卡 大崎甘奈】大崎甘奈/01_第1話_301402901.csv",
+      "source": "human",
+      "translator": "TaTa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-24T11:36:22.408Z"
     }
   }
 }
