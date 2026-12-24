@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T18:12:24.899Z",
+  "updatedAt": "2026-12-24T06:57:53.947Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109871,6 +109871,46 @@
       "ownerGithubId": 186064048,
       "ownerGithubLogin": "EODUYOUS",
       "updatedAt": "2026-12-18T18:07:46.779Z"
+    },
+    "produce_events/300303101.json": {
+      "infoPath": "produce_events/300303101.json",
+      "storyId": "300303101",
+      "filePath": "data/story/八宮めぐる/【これが「 」の選択！】八宮めぐる/01_第1話_300303101.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-24T06:57:53.947Z"
+    },
+    "produce_events/300303102.json": {
+      "infoPath": "produce_events/300303102.json",
+      "storyId": "300303102",
+      "filePath": "data/story/八宮めぐる/【これが「 」の選択！】八宮めぐる/02_第2話_300303102.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-24T06:57:53.947Z"
+    },
+    "produce_events/300303103.json": {
+      "infoPath": "produce_events/300303103.json",
+      "storyId": "300303103",
+      "filePath": "data/story/八宮めぐる/【これが「 」の選択！】八宮めぐる/03_第3話_300303103.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-24T06:57:53.947Z"
+    },
+    "produce_events/300303104.json": {
+      "infoPath": "produce_events/300303104.json",
+      "storyId": "300303104",
+      "filePath": "data/story/八宮めぐる/【これが「 」の選択！】八宮めぐる/04_第4話_300303104.csv",
+      "source": "human",
+      "translator": "ミナカゼ",
+      "ownerGithubId": 105036311,
+      "ownerGithubLogin": "minakaze-0722",
+      "updatedAt": "2026-12-24T06:57:53.947Z"
     }
   }
 }
