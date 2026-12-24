@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T11:36:22.408Z",
+  "updatedAt": "2026-12-24T11:38:24.089Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109921,6 +109921,16 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-24T11:36:22.408Z"
+    },
+    "produce_events/301503001.json": {
+      "infoPath": "produce_events/301503001.json",
+      "storyId": "301503001",
+      "filePath": "data/story/大崎甜花/【待命名新卡 大崎甜花】大崎甜花/01_第1話_301503001.csv",
+      "source": "human",
+      "translator": "TaTa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-24T11:38:24.089Z"
     }
   }
 }
