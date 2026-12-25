@@ -1,14 +1,21 @@
 import {
   buildFallbackUrls,
   CATALOG_GROUPS,
+  createEmptyAnnounceCatalogStore,
+  createEmptyAnnounceSearchIndexStore,
   createEmptyOverrideStore,
   guessContentType,
   isLikelyInvalidAssetPayload,
   isValidBearerToken,
+  mergeAnnounceCatalogEntries,
+  mergeAnnounceSearchIndex,
   mergeCatalogResponses,
   parseByteRange,
   sanitizeAssetPath,
   upsertOverrideEntry,
+  type AnnounceCatalogEntry,
+  type AnnounceCatalogStore,
+  type AnnounceSearchIndexStore,
   type CatalogGroupKey,
   type CatalogOverrideStore,
   type ScvCatalogResponse,
@@ -83,6 +90,8 @@ export interface ExecutionContextLike {
 
 const OVERRIDES_KEY = 'meta/catalog-overrides.json';
 const BASE_CATALOG_KEY = 'meta/catalog-base.json';
+const ANNOUNCES_CATALOG_KEY = 'meta/announces-catalog.json';
+const ANNOUNCES_SEARCH_KEY = 'meta/announces-search.json';
 const WHISPER_ASSET_PREFIX = 'assets/sounds/voice/whisper/';
 const WHISPER_META_PREFIX = 'meta/whisper/';
 const WHISPER_AUDIO_EXT_RE = /\.(?:m4a|mp3|ogg|wav)$/i;
@@ -213,9 +222,18 @@ async function handleAssetRead(
   const key = `assets/${relPath}`;
   const isHead = req.method === 'HEAD';
   const rangeHeader = req.headers.get('Range');
-  const cacheControl = relPath.startsWith('json/')
-    ? 'public, max-age=300'
-    : 'public, max-age=604800';
+  const isNoticeAsset = relPath.startsWith('announces/');
+  const isNoticeHtml = isNoticeAsset && /\.html?$/i.test(relPath);
+  const cacheControl =
+    relPath.startsWith('json/') || isNoticeHtml || (isNoticeAsset && relPath.endsWith('.json'))
+      ? 'public, max-age=300'
+      : 'public, max-age=604800';
+  const extraSecurityHeaders: Record<string, string> = isNoticeHtml
+    ? {
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': 'sandbox',
+      }
+    : {};
 
   // 1. Try R2 directly first
   if (isHead) {
@@ -226,6 +244,7 @@ async function handleAssetRead(
         'Content-Length': String(headObj.size),
         'Cache-Control': cacheControl,
         'X-Asset-Source': 'r2-hit',
+        ...extraSecurityHeaders,
       });
       return new Response(null, { status: 200, headers: h });
     }
@@ -246,6 +265,7 @@ async function handleAssetRead(
               'Content-Range': `bytes ${parsedRange.start}-${parsedRange.end}/${meta.size}`,
               'Cache-Control': cacheControl,
               'X-Asset-Source': 'r2-hit',
+              ...extraSecurityHeaders,
             });
             return new Response(rangedObj.body, { status: 206, headers: h });
           }
@@ -260,13 +280,14 @@ async function handleAssetRead(
         'Content-Length': String(obj.size),
         'Cache-Control': cacheControl,
         'X-Asset-Source': 'r2-hit',
+        ...extraSecurityHeaders,
       });
       return new Response(obj.body, { status: 200, headers: h });
     }
   }
 
-  // 2. Read-through fallback & auto-archive into R2 when enabled
-  if (!isFallbackEnabled(env)) {
+  // 2. Notice archives live strictly in R2 — never fall back to sc-viewer.top
+  if (isNoticeAsset || !isFallbackEnabled(env)) {
     return errorResponse(404, 'Asset not found in R2');
   }
 
@@ -639,6 +660,138 @@ async function handleWhisperMetaUpsert(
   return jsonResponse({ ok: true, supportIdolId, applied, updatedAt });
 }
 
+async function readAnnounceCatalog(bucket: R2BucketLike): Promise<AnnounceCatalogStore> {
+  const obj = await bucket.get(ANNOUNCES_CATALOG_KEY);
+  if (!obj) return createEmptyAnnounceCatalogStore();
+  try {
+    const parsed = JSON.parse(await obj.text()) as Partial<AnnounceCatalogStore>;
+    const items = Array.isArray(parsed.items) ? parsed.items : [];
+    return {
+      version: parsed.version ?? 1,
+      updatedAt: parsed.updatedAt ?? new Date(0).toISOString(),
+      totalCount: items.length,
+      items,
+    };
+  } catch {
+    return createEmptyAnnounceCatalogStore();
+  }
+}
+
+async function readAnnounceSearchIndex(bucket: R2BucketLike): Promise<AnnounceSearchIndexStore> {
+  const obj = await bucket.get(ANNOUNCES_SEARCH_KEY);
+  if (!obj) return createEmptyAnnounceSearchIndexStore();
+  try {
+    const parsed = JSON.parse(await obj.text()) as Partial<AnnounceSearchIndexStore>;
+    const texts =
+      parsed.texts && typeof parsed.texts === 'object' && !Array.isArray(parsed.texts)
+        ? (parsed.texts as Record<string, string>)
+        : {};
+    return {
+      version: parsed.version ?? 1,
+      updatedAt: parsed.updatedAt ?? new Date(0).toISOString(),
+      count: Object.keys(texts).length,
+      texts,
+    };
+  } catch {
+    return createEmptyAnnounceSearchIndexStore();
+  }
+}
+
+async function handleGetAnnounceCatalog(env: GatewayEnv): Promise<Response> {
+  const store = await readAnnounceCatalog(env.ASSETS_BUCKET);
+  return jsonResponse(
+    {
+      ok: true,
+      ...store,
+    },
+    200,
+    { 'Cache-Control': 'public, max-age=60' },
+  );
+}
+
+async function handleGetAnnounceSearchIndex(env: GatewayEnv): Promise<Response> {
+  const store = await readAnnounceSearchIndex(env.ASSETS_BUCKET);
+  return jsonResponse(
+    {
+      ok: true,
+      ...store,
+    },
+    200,
+    { 'Cache-Control': 'public, max-age=60' },
+  );
+}
+
+async function handleAnnounceUpsert(req: Request, env: GatewayEnv): Promise<Response> {
+  if (!isValidBearerToken(req.headers.get('Authorization'), env.ADMIN_TOKEN)) {
+    return errorResponse(401, 'Unauthorized: invalid or missing Bearer token');
+  }
+
+  let body: {
+    items?: Partial<AnnounceCatalogEntry>[];
+    searchTexts?: Record<string, unknown>;
+  };
+  try {
+    body = (await req.json()) as typeof body;
+  } catch {
+    return errorResponse(400, 'Invalid JSON body');
+  }
+
+  const incomingItems = Array.isArray(body.items) ? body.items : [];
+  const incomingSearch =
+    body.searchTexts && typeof body.searchTexts === 'object' && !Array.isArray(body.searchTexts)
+      ? body.searchTexts
+      : null;
+
+  if (incomingItems.length === 0 && !incomingSearch) {
+    return errorResponse(400, 'Provide { items: [...] } and/or { searchTexts: { ... } }');
+  }
+
+  const [currentCatalog, currentSearch] = await Promise.all([
+    readAnnounceCatalog(env.ASSETS_BUCKET),
+    incomingSearch ? readAnnounceSearchIndex(env.ASSETS_BUCKET) : Promise.resolve(null),
+  ]);
+
+  const mergedCatalog = mergeAnnounceCatalogEntries(currentCatalog, incomingItems);
+  const mergedSearch =
+    incomingSearch && currentSearch
+      ? mergeAnnounceSearchIndex(currentSearch, incomingSearch)
+      : null;
+
+  if (mergedCatalog.applied === 0 && (!mergedSearch || mergedSearch.applied === 0)) {
+    return errorResponse(400, 'No valid announce entries or search texts found in request');
+  }
+
+  const writes: Promise<unknown>[] = [];
+  if (mergedCatalog.changed) {
+    writes.push(
+      env.ASSETS_BUCKET.put(ANNOUNCES_CATALOG_KEY, JSON.stringify(mergedCatalog.store), {
+        httpMetadata: { contentType: 'application/json; charset=utf-8' },
+        customMetadata: { updatedAt: mergedCatalog.store.updatedAt },
+      }),
+    );
+  }
+  if (mergedSearch?.changed) {
+    writes.push(
+      env.ASSETS_BUCKET.put(ANNOUNCES_SEARCH_KEY, JSON.stringify(mergedSearch.store), {
+        httpMetadata: { contentType: 'application/json; charset=utf-8' },
+        customMetadata: { updatedAt: mergedSearch.store.updatedAt },
+      }),
+    );
+  }
+  if (writes.length > 0) await Promise.all(writes);
+
+  return jsonResponse({
+    ok: true,
+    applied: mergedCatalog.applied,
+    added: mergedCatalog.added,
+    updated: mergedCatalog.updated,
+    changed: mergedCatalog.changed || Boolean(mergedSearch?.changed),
+    totalCount: mergedCatalog.store.totalCount,
+    searchIndexed: mergedSearch?.store.count ?? undefined,
+    updatedAt: mergedCatalog.store.updatedAt,
+  });
+}
+
 export async function handleGatewayRequest(
   req: Request,
   env: GatewayEnv,
@@ -657,8 +810,20 @@ export async function handleGatewayRequest(
       service: 'sc-asset-gateway',
       domain: 'assets.283-studio.org',
       fallbackArchive: isFallbackEnabled(env),
-      version: '1.1.0',
+      version: '1.2.0',
     });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/announces/catalog') {
+    return handleGetAnnounceCatalog(env);
+  }
+
+  if (req.method === 'GET' && pathname === '/api/announces/search-index') {
+    return handleGetAnnounceSearchIndex(env);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/announces/upsert') {
+    return handleAnnounceUpsert(req, env);
   }
 
   if (req.method === 'GET' && pathname === '/api/whisper/index') {

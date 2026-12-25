@@ -81,6 +81,11 @@ export function guessContentType(relPath: string): string {
   const dot = relPath.lastIndexOf('.');
   const ext = dot >= 0 ? relPath.slice(dot + 1).toLowerCase() : '';
   switch (ext) {
+    case 'html':
+    case 'htm':
+      return 'text/html; charset=utf-8';
+    case 'css':
+      return 'text/css; charset=utf-8';
     case 'json':
       return 'application/json; charset=utf-8';
     case 'png':
@@ -180,7 +185,17 @@ export function isLikelyInvalidAssetPayload(
 ): boolean {
   if (bytes.byteLength === 0) return true;
   const ctLower = (contentType ?? '').toLowerCase();
-  if (ctLower.includes('text/html')) return true;
+  const isAllowedNoticeHtml =
+    relPath.startsWith('announces/') && /\.html?$/i.test(relPath);
+  if (ctLower.includes('text/html') && !isAllowedNoticeHtml) return true;
+
+  if (isAllowedNoticeHtml) {
+    const inspectLen = Math.min(bytes.length, 512);
+    for (let i = 0; i < inspectLen; i += 1) {
+      if (bytes[i] === 0x00) return true;
+    }
+    return false;
+  }
 
   const dot = relPath.lastIndexOf('.');
   const ext = dot >= 0 ? relPath.slice(dot + 1).toLowerCase() : '';
@@ -458,4 +473,253 @@ export function mergeCatalogResponses(
   }
 
   return result;
+}
+
+export const ANNOUNCE_TABS = ['topics', 'update', 'problem', 'contents'] as const;
+export type AnnounceTabKey = (typeof ANNOUNCE_TABS)[number];
+
+export interface AnnounceCatalogEntry {
+  id: string;
+  title: string;
+  announceType: string;
+  tabs: AnnounceTabKey[];
+  openAt: number;
+  updatedAt: number;
+  displayLabelEndAt?: number;
+  shouldShowUpdateLabel?: boolean;
+  hasThumbnail?: boolean;
+  isPickup?: boolean;
+  isContent?: boolean;
+  hash?: string;
+  folderPath?: string;
+  htmlPath: string;
+  listBannerPath?: string;
+  pickupBannerPath?: string;
+  contentBannerPath?: string;
+  excerpt?: string;
+  archivedAt?: string;
+}
+
+export interface AnnounceCatalogStore {
+  version: number;
+  updatedAt: string;
+  totalCount: number;
+  items: AnnounceCatalogEntry[];
+}
+
+export interface AnnounceSearchIndexStore {
+  version: number;
+  updatedAt: string;
+  count: number;
+  texts: Record<string, string>;
+}
+
+const ANNOUNCE_ID_RE = /^\d{1,12}$/;
+const MAX_SEARCH_TEXT_CHARS = 24_000;
+const MAX_EXCERPT_CHARS = 260;
+
+export function createEmptyAnnounceCatalogStore(): AnnounceCatalogStore {
+  return {
+    version: 1,
+    updatedAt: new Date(0).toISOString(),
+    totalCount: 0,
+    items: [],
+  };
+}
+
+export function createEmptyAnnounceSearchIndexStore(): AnnounceSearchIndexStore {
+  return {
+    version: 1,
+    updatedAt: new Date(0).toISOString(),
+    count: 0,
+    texts: {},
+  };
+}
+
+function normalizeAnnounceTabs(raw: unknown): AnnounceTabKey[] {
+  if (!Array.isArray(raw)) return [];
+  const set = new Set<AnnounceTabKey>();
+  for (const t of raw) {
+    if (typeof t === 'string' && (ANNOUNCE_TABS as readonly string[]).includes(t)) {
+      set.add(t as AnnounceTabKey);
+    }
+  }
+  return ANNOUNCE_TABS.filter((tab) => set.has(tab));
+}
+
+function sanitizeAnnounceEntry(raw: Partial<AnnounceCatalogEntry> | null | undefined): AnnounceCatalogEntry | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const id = String(raw.id ?? '').trim();
+  if (!ANNOUNCE_ID_RE.test(id)) return null;
+  const title = typeof raw.title === 'string' ? raw.title.trim() : '';
+  const announceType = typeof raw.announceType === 'string' && raw.announceType.trim()
+    ? raw.announceType.trim()
+    : 'information';
+  const htmlPath = typeof raw.htmlPath === 'string' ? sanitizeAssetPath(raw.htmlPath) : null;
+  if (!htmlPath || !htmlPath.startsWith('announces/')) return null;
+
+  const openAt = Number.isFinite(Number(raw.openAt)) ? Math.floor(Number(raw.openAt)) : 0;
+  const updatedAt = Number.isFinite(Number(raw.updatedAt)) ? Math.floor(Number(raw.updatedAt)) : openAt;
+  const cleanOptPath = (p: unknown): string | undefined => {
+    if (typeof p !== 'string' || !p.trim()) return undefined;
+    const s = sanitizeAssetPath(p);
+    return s && s.startsWith('announces/') ? s : undefined;
+  };
+
+  const out: AnnounceCatalogEntry = {
+    id,
+    title: title || `お知らせ #${id}`,
+    announceType,
+    tabs: normalizeAnnounceTabs(raw.tabs),
+    openAt,
+    updatedAt,
+    htmlPath,
+  };
+  if (Number.isFinite(Number(raw.displayLabelEndAt)) && Number(raw.displayLabelEndAt) > 0) {
+    out.displayLabelEndAt = Math.floor(Number(raw.displayLabelEndAt));
+  }
+  if (typeof raw.shouldShowUpdateLabel === 'boolean') {
+    out.shouldShowUpdateLabel = raw.shouldShowUpdateLabel;
+  }
+  if (typeof raw.hasThumbnail === 'boolean') out.hasThumbnail = raw.hasThumbnail;
+  if (typeof raw.isPickup === 'boolean') out.isPickup = raw.isPickup;
+  if (typeof raw.isContent === 'boolean') out.isContent = raw.isContent;
+  if (typeof raw.hash === 'string' && raw.hash.trim()) out.hash = raw.hash.trim();
+  if (typeof raw.folderPath === 'string' && raw.folderPath.trim()) out.folderPath = raw.folderPath.trim();
+  const lb = cleanOptPath(raw.listBannerPath);
+  if (lb) out.listBannerPath = lb;
+  const pb = cleanOptPath(raw.pickupBannerPath);
+  if (pb) out.pickupBannerPath = pb;
+  const cb = cleanOptPath(raw.contentBannerPath);
+  if (cb) out.contentBannerPath = cb;
+  if (typeof raw.excerpt === 'string' && raw.excerpt.trim()) {
+    out.excerpt = raw.excerpt.trim().slice(0, MAX_EXCERPT_CHARS);
+  }
+  if (typeof raw.archivedAt === 'string' && raw.archivedAt.trim()) {
+    out.archivedAt = raw.archivedAt.trim();
+  }
+  return out;
+}
+
+function sortAnnouncesDesc(a: AnnounceCatalogEntry, b: AnnounceCatalogEntry): number {
+  if (b.openAt !== a.openAt) return b.openAt - a.openAt;
+  const na = Number(a.id);
+  const nb = Number(b.id);
+  if (Number.isFinite(na) && Number.isFinite(nb) && nb !== na) return nb - na;
+  return b.id.localeCompare(a.id);
+}
+
+export function mergeAnnounceCatalogEntries(
+  store: AnnounceCatalogStore,
+  incomingRaw: ReadonlyArray<Partial<AnnounceCatalogEntry>>,
+): {
+  store: AnnounceCatalogStore;
+  applied: number;
+  added: number;
+  updated: number;
+  changed: boolean;
+} {
+  const beforeSerialized = JSON.stringify(store.items);
+  const map = new Map<string, AnnounceCatalogEntry>();
+  for (const existing of store.items ?? []) {
+    const clean = sanitizeAnnounceEntry(existing);
+    if (clean) map.set(clean.id, clean);
+  }
+
+  let applied = 0;
+  let added = 0;
+  let updated = 0;
+
+  for (const raw of incomingRaw) {
+    const next = sanitizeAnnounceEntry(raw);
+    if (!next) continue;
+    applied += 1;
+
+    const prev = map.get(next.id);
+    if (!prev) {
+      map.set(next.id, next);
+      added += 1;
+      continue;
+    }
+
+    const tabs = ANNOUNCE_TABS.filter((tab) => prev.tabs.includes(tab) || next.tabs.includes(tab));
+    const preferNext = next.updatedAt >= prev.updatedAt;
+    const base = preferNext ? next : prev;
+    const fallback = preferNext ? prev : next;
+
+    const merged: AnnounceCatalogEntry = {
+      ...fallback,
+      ...base,
+      id: prev.id,
+      tabs,
+      openAt: base.openAt || fallback.openAt,
+      updatedAt: Math.max(prev.updatedAt, next.updatedAt),
+      listBannerPath: base.listBannerPath ?? fallback.listBannerPath,
+      pickupBannerPath: base.pickupBannerPath ?? fallback.pickupBannerPath,
+      contentBannerPath: base.contentBannerPath ?? fallback.contentBannerPath,
+      excerpt: base.excerpt ?? fallback.excerpt,
+      hash: base.hash ?? fallback.hash,
+      folderPath: base.folderPath ?? fallback.folderPath,
+      archivedAt: next.archivedAt ?? prev.archivedAt,
+    };
+
+    if (JSON.stringify(prev) !== JSON.stringify(merged)) {
+      map.set(next.id, merged);
+      updated += 1;
+    }
+  }
+
+  const items = Array.from(map.values()).sort(sortAnnouncesDesc);
+  const changed = JSON.stringify(items) !== beforeSerialized;
+  return {
+    store: {
+      version: 1,
+      updatedAt: changed ? new Date().toISOString() : store.updatedAt,
+      totalCount: items.length,
+      items,
+    },
+    applied,
+    added,
+    updated,
+    changed,
+  };
+}
+
+export function mergeAnnounceSearchIndex(
+  store: AnnounceSearchIndexStore,
+  incoming: Record<string, unknown> | null | undefined,
+): {
+  store: AnnounceSearchIndexStore;
+  applied: number;
+  changed: boolean;
+} {
+  const texts: Record<string, string> = { ...(store.texts ?? {}) };
+  let applied = 0;
+  let changed = false;
+
+  if (incoming && typeof incoming === 'object') {
+    for (const [rawId, rawVal] of Object.entries(incoming)) {
+      const id = rawId.trim();
+      if (!ANNOUNCE_ID_RE.test(id) || typeof rawVal !== 'string') continue;
+      const cleaned = rawVal.replace(/\s+/g, ' ').trim().slice(0, MAX_SEARCH_TEXT_CHARS);
+      if (!cleaned) continue;
+      applied += 1;
+      if (texts[id] !== cleaned) {
+        texts[id] = cleaned;
+        changed = true;
+      }
+    }
+  }
+
+  const count = Object.keys(texts).length;
+  return {
+    store: {
+      version: 1,
+      updatedAt: changed ? new Date().toISOString() : store.updatedAt,
+      count,
+      texts,
+    },
+    applied,
+    changed,
+  };
 }

@@ -507,4 +507,152 @@ describe('asset-gateway HTTP handler', () => {
     const ai = mergedList.find((e) => e.thumb === realCard.thumb);
     expect(ai?.communications?.[0].title).toBe('心配だし');
   });
+
+  it('archives notice HTML/banners strictly in R2 with sandbox CSP and merges notice catalog chronologically', async () => {
+    const bucket = new MemoryR2Bucket();
+    const env: GatewayEnv = {
+      ASSETS_BUCKET: bucket,
+      ADMIN_TOKEN: 'notice-secret',
+      ALLOW_FALLBACK_ARCHIVE: 'true',
+      FALLBACK_CUSTOM_BASE: 'https://example.invalid/custom',
+      FALLBACK_CACHE_BASE: 'https://example.invalid/cache',
+    };
+    const { ctx } = makeCtx();
+
+    // 1. HTML validation boundaries
+    const htmlBytes = new TextEncoder().encode('<div class="notice">お知らせ本文</div>');
+    const nulBytes = new Uint8Array([0x3c, 0x00, 0x3e]);
+    expect(isLikelyInvalidAssetPayload('announces/items/1001/index.html', 'text/html; charset=utf-8', htmlBytes)).toBe(false);
+    expect(isLikelyInvalidAssetPayload('announces/items/1001/index.html', 'text/html', nulBytes)).toBe(true);
+    expect(isLikelyInvalidAssetPayload('announces/items/1001/listBanner.png', 'text/html', htmlBytes)).toBe(true);
+
+    // 2. Missing announces/* asset returns 404 immediately without fallback
+    const missResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/assets/announces/items/9999/index.html'),
+      env,
+      ctx,
+    );
+    expect(missResp.status).toBe(404);
+
+    // 3. Upload notice HTML & read back with nosniff + sandbox CSP
+    const putResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/upload/announces/items/1001/index.html', {
+        method: 'PUT',
+        headers: {
+          Authorization: 'Bearer notice-secret',
+          'Content-Type': 'text/html; charset=utf-8',
+        },
+        body: htmlBytes,
+      }),
+      env,
+      ctx,
+    );
+    expect(putResp.status).toBe(200);
+
+    const getHtml = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/assets/announces/items/1001/index.html'),
+      env,
+      ctx,
+    );
+    expect(getHtml.status).toBe(200);
+    expect(getHtml.headers.get('Content-Security-Policy')).toBe('sandbox');
+    expect(getHtml.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(getHtml.headers.get('Cache-Control')).toBe('public, max-age=300');
+    expect(await getHtml.text()).toContain('お知らせ本文');
+
+    // 4. Upsert notice catalog + search index, verify chronological sort and tab union
+    const up1 = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/announces/upsert', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer notice-secret',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: [
+            {
+              id: '1001',
+              title: '古いお知らせ',
+              announceType: 'gasha',
+              tabs: ['update'],
+              openAt: 1700000000,
+              updatedAt: 1700000010,
+              htmlPath: 'announces/items/1001/index.html',
+            },
+            {
+              id: '1002',
+              title: '新しいお知らせ',
+              announceType: 'campaign',
+              tabs: ['topics'],
+              openAt: 1798000000,
+              updatedAt: 1798000010,
+              htmlPath: 'announces/items/1002/index.html',
+            },
+          ],
+          searchTexts: {
+            '1001': 'ガシャ 開催 の お知らせ',
+            '1002': 'HAPPY BIRTHDAY 甘奈 スタンプガシャ',
+          },
+        }),
+      }),
+      env,
+      ctx,
+    );
+    expect(up1.status).toBe(200);
+    const up1Json = (await up1.json()) as { added: number; totalCount: number; searchIndexed: number };
+    expect(up1Json.added).toBe(2);
+    expect(up1Json.totalCount).toBe(2);
+    expect(up1Json.searchIndexed).toBe(2);
+
+    // Union tabs on existing notice 1002
+    const up2 = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/announces/upsert', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer notice-secret',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          items: [
+            {
+              id: '1002',
+              title: '新しいお知らせ',
+              announceType: 'campaign',
+              tabs: ['update'],
+              openAt: 1798000000,
+              updatedAt: 1798000010,
+              htmlPath: 'announces/items/1002/index.html',
+            },
+          ],
+        }),
+      }),
+      env,
+      ctx,
+    );
+    expect(up2.status).toBe(200);
+
+    const catResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/announces/catalog'),
+      env,
+      ctx,
+    );
+    expect(catResp.status).toBe(200);
+    const catJson = (await catResp.json()) as {
+      totalCount: number;
+      items: Array<{ id: string; tabs: string[] }>;
+    };
+    expect(catJson.totalCount).toBe(2);
+    expect(catJson.items.map((x) => x.id)).toEqual(['1002', '1001']);
+    expect(catJson.items[0].tabs).toEqual(['topics', 'update']);
+
+    const searchResp = await handleGatewayRequest(
+      new Request('https://assets.283-studio.org/api/announces/search-index'),
+      env,
+      ctx,
+    );
+    expect(searchResp.status).toBe(200);
+    const searchJson = (await searchResp.json()) as { count: number; texts: Record<string, string> };
+    expect(searchJson.count).toBe(2);
+    expect(searchJson.texts['1002']).toContain('甘奈');
+  });
 });
