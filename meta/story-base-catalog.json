@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T06:51:51.273Z",
+  "generatedAt": "2026-12-28T07:43:18.024Z",
   "stories": [
     {
       "infoPath": "business_unit_communication/99010001.json",
@@ -231441,7 +231441,7 @@
       "charNameZh": null,
       "subCategory": "special",
       "typeLabel": "特别剧情",
-      "chapterKey": "special_communications:other:特别剧情 #4902008017",
+      "chapterKey": "sp:特别剧情 #4902008017",
       "cardOrEventName": "特别剧情 #4902008017",
       "title": "4902008017-4902008017",
       "titleZh": "",
