@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T16:44:52.582Z",
+  "updatedAt": "2026-12-30T17:01:15.859Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110111,6 +110111,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T16:44:52.582Z"
+    },
+    "special_communications/490290032.json": {
+      "infoPath": "special_communications/490290032.json",
+      "storyId": "490290032",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/32_オーナメントの種類がこんなに…… どれも素敵だなぁ……_490290032.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T17:01:15.859Z"
+    },
+    "special_communications/490290033.json": {
+      "infoPath": "special_communications/490290033.json",
+      "storyId": "490290033",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/33_千雪、お疲れ様_490290033.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T17:01:15.859Z"
     }
   }
 }
