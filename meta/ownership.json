@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T16:38:12.483Z",
+  "updatedAt": "2026-12-30T16:44:52.582Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110091,6 +110091,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T16:38:12.483Z"
+    },
+    "special_communications/490290034.json": {
+      "infoPath": "special_communications/490290034.json",
+      "storyId": "490290034",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/34_（あさひへのプレゼント…… 何がいいんだろう）_490290034.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:44:52.582Z"
+    },
+    "special_communications/490290035.json": {
+      "infoPath": "special_communications/490290035.json",
+      "storyId": "490290035",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/35_あさひ、今日もレッスンお疲れ様。 これ、クリスマスプレゼントだ_490290035.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:44:52.582Z"
     }
   }
 }
