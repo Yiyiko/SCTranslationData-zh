@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T16:26:06.977Z",
+  "updatedAt": "2026-12-30T16:38:12.483Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110071,6 +110071,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T16:26:06.977Z"
+    },
+    "special_communications/490290036.json": {
+      "infoPath": "special_communications/490290036.json",
+      "storyId": "490290036",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/36_（冬優子に渡すクリスマスプレゼント…… 無難な物にはしたくないし、どうするか……）_490290036.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:38:12.483Z"
+    },
+    "special_communications/490290037.json": {
+      "infoPath": "special_communications/490290037.json",
+      "storyId": "490290037",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/37_冬優子、メリークリスマス！！_490290037.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:38:12.483Z"
     }
   }
 }
