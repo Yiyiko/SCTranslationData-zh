@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:55:34.439Z",
+  "updatedAt": "2026-12-30T16:26:06.977Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110051,6 +110051,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T15:55:34.439Z"
+    },
+    "special_communications/490290044.json": {
+      "infoPath": "special_communications/490290044.json",
+      "storyId": "490290044",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/44_小糸、ちょっといいかな_490290044.csv",
+      "source": "human",
+      "translator": "Chiyo千夜",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:26:06.977Z"
+    },
+    "special_communications/490290045.json": {
+      "infoPath": "special_communications/490290045.json",
+      "storyId": "490290045",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/45_ぷ、プロデューサーさん？_490290045.csv",
+      "source": "human",
+      "translator": "Chiyo千夜",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T16:26:06.977Z"
     }
   }
 }
