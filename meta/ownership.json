@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T13:56:51.271Z",
+  "updatedAt": "2026-12-30T14:13:52.354Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109991,6 +109991,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T13:56:51.271Z"
+    },
+    "special_communications/490290042.json": {
+      "infoPath": "special_communications/490290042.json",
+      "storyId": "490290042",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/42_円香は、もったいなくて使えない みたいに思うイメージはあまりないよな_490290042.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T14:13:52.354Z"
+    },
+    "special_communications/490290043.json": {
+      "infoPath": "special_communications/490290043.json",
+      "storyId": "490290043",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/43_──そのはちみつ ちゃんと携帯してくれてるんだな_490290043.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T14:13:52.354Z"
     }
   }
 }
