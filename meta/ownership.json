@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T16:13:56.705Z",
+  "updatedAt": "2026-12-30T12:30:53.206Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109951,6 +109951,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-27T16:13:56.705Z"
+    },
+    "special_communications/490290052.json": {
+      "infoPath": "special_communications/490290052.json",
+      "storyId": "490290052",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/52_（『クリスマスプレゼント、ルカは何が欲しい』──？）_490290052.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T12:30:53.206Z"
+    },
+    "special_communications/490290053.json": {
+      "infoPath": "special_communications/490290053.json",
+      "storyId": "490290053",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/53_…………味噌汁……_490290053.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T12:30:53.206Z"
     }
   }
 }
