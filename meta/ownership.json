@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T12:30:53.206Z",
+  "updatedAt": "2026-12-30T13:56:51.271Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -109971,6 +109971,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T12:30:53.206Z"
+    },
+    "special_communications/490290040.json": {
+      "infoPath": "special_communications/490290040.json",
+      "storyId": "490290040",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/40_『クリスマスは、あの人に 熱い愛の気持ちを届けよう～！』_490290040.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T13:56:51.271Z"
+    },
+    "special_communications/490290041.json": {
+      "infoPath": "special_communications/490290041.json",
+      "storyId": "490290041",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/41_透── これ、クリスマスプレゼントだ_490290041.csv",
+      "source": "human",
+      "translator": "迦勒底海盗",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T13:56:51.271Z"
     }
   }
 }
