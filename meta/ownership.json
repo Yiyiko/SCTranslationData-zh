@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:47:59.291Z",
+  "updatedAt": "2026-12-30T15:55:34.439Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110031,6 +110031,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T15:47:59.291Z"
+    },
+    "special_communications/490290046.json": {
+      "infoPath": "special_communications/490290046.json",
+      "storyId": "490290046",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/46_へ～？ クリスマスプレゼント～？_490290046.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T15:55:34.439Z"
+    },
+    "special_communications/490290047.json": {
+      "infoPath": "special_communications/490290047.json",
+      "storyId": "490290047",
+      "filePath": "data/story/特别剧情/2026クリスマス スペシャルコミュ (2026圣诞剧情)/47_…………_490290047.csv",
+      "source": "human",
+      "translator": "_Aketa",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-30T15:55:34.439Z"
     }
   }
 }
