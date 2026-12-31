@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T15:17:45.037Z",
+  "updatedAt": "2026-12-31T15:19:13.714Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110211,6 +110211,26 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "produce_events/302402201.json": {
+      "infoPath": "produce_events/302402201.json",
+      "storyId": "302402201",
+      "filePath": "data/story/七草にちか/【待命名新卡 七草日花】七草にちか/01_第1話-Episode 01_302402201.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:19:13.714Z"
+    },
+    "produce_events/302402202.json": {
+      "infoPath": "produce_events/302402202.json",
+      "storyId": "302402202",
+      "filePath": "data/story/七草にちか/【待命名新卡 七草日花】七草にちか/02_第2話-Episode 02_302402202.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:19:13.714Z"
     }
   }
 }
