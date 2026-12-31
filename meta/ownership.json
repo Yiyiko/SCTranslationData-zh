@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T17:01:15.859Z",
+  "updatedAt": "2026-12-31T15:17:45.037Z",
   "entries": {
     "game_event_communications/400102002.json": {
       "infoPath": "game_event_communications/400102002.json",
@@ -110131,6 +110131,86 @@
       "ownerGithubId": 160440300,
       "ownerGithubLogin": "Hinailgn",
       "updatedAt": "2026-12-30T17:01:15.859Z"
+    },
+    "game_event_communications/400110101.json": {
+      "infoPath": "game_event_communications/400110101.json",
+      "storyId": "400110101",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/01_……──_400110101.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110102.json": {
+      "infoPath": "game_event_communications/400110102.json",
+      "storyId": "400110102",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/02_智代子に新しいオファーが来てるんだ_400110102.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110103.json": {
+      "infoPath": "game_event_communications/400110103.json",
+      "storyId": "400110103",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/03_お母さん、カニはもう冷蔵庫に移しちゃっておっけー？_400110103.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110104.json": {
+      "infoPath": "game_event_communications/400110104.json",
+      "storyId": "400110104",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/04_…………──_400110104.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110105.json": {
+      "infoPath": "game_event_communications/400110105.json",
+      "storyId": "400110105",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/05_ほーら、こうやって柱に印をつけていくんだ！ どれくらい伸びたかわかるだろう！_400110105.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110106.json": {
+      "infoPath": "game_event_communications/400110106.json",
+      "storyId": "400110106",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/06_それでは母娘のシーンから_400110106.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110107.json": {
+      "infoPath": "game_event_communications/400110107.json",
+      "storyId": "400110107",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/07_お母様の退院の件ですが──_400110107.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
+    },
+    "game_event_communications/400110108.json": {
+      "infoPath": "game_event_communications/400110108.json",
+      "storyId": "400110108",
+      "filePath": "data/story/283活动剧情/新活动剧情 (4001101)/08_だから、私はっ 警察官になりたいって言ってるの……！_400110108.csv",
+      "source": "human",
+      "translator": "Hinailgn",
+      "ownerGithubId": 160440300,
+      "ownerGithubLogin": "Hinailgn",
+      "updatedAt": "2026-12-31T15:17:45.037Z"
     }
   }
 }
